@@ -30,6 +30,7 @@ def main():
         raise SystemExit("Use Python 3.9+ with assertions enabled.")
     notes = [*ROOT.glob("*.md"), *ROOT.glob("[a-z]*/*.md")]
     notes.extend(ROOT.glob("extensions/*/*.md"))
+    notes.extend(ROOT.glob("extensions/*/*/*.md"))
     for note in notes:
         if note.name == "AGENTS.md":
             continue
@@ -46,6 +47,9 @@ def main():
     run("pinwheel/verify.py", *(["--full"] if args.full else []))
     run("extensions/pinwheel/verify.py")
     run("extensions/pinwheel/weighted.py")
+    run("extensions/pinwheel/cap36/check.py")
+    run("extensions/pinwheel/cap36/review.py")
+    run("extensions/pinwheel/seven_verify.py")
     print("02   Single-deletion codes")
     run("checks/cutoff.py")
     run("deletion/test_deletion_search.py")
@@ -53,14 +57,21 @@ def main():
     run("extensions/deletion/columns.py")
     run("extensions/deletion/crosscheck.py")
     run("extensions/deletion/small.py")
+    run("extensions/deletion/sixth.py")
+    run("extensions/deletion/cutoff7.py")
+    run("extensions/deletion/cutoff7_literal.py")
+    run("extensions/deletion/cutoff7_exit.py")
     print("03   Petersen subdivisions")
     run("petersen/test_petersen.py")
     run("checks/petersen.py")
     run("checks/fixed_base.py")
     run("extensions/petersen/trees.py")
     run("extensions/petersen/verify.py")
+    run("extensions/petersen/positive.py")
     print("04   Seven-cycle walk inequality")
     run("seven/check.py")
+    run("extensions/seven/blocks.py")
+    run("checks/presentation.py")
     if args.full:
         scratch = Path(tempfile.mkdtemp(prefix="conjectures-"))
         print("Recomputing tables in", scratch, flush=True)

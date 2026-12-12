@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Four questions in discrete mathematics</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#142934,#f3f5f5));--soft:var(--muted-foreground,light-dark(#475b66,#b9c9d0));--line:var(--border,light-dark(#ccd6d6,#405561));--paper:var(--background,light-dark(#fff,#11242d));--pond:light-dark(#102f3a,#0c212a);--mint:#a1f2cf;--gold:#ffcd83;--ice:#ecf8fb;--teal:light-dark(#006857,#91eccb);--radius:14px;--mono:var(--font-mono,ui-monospace,Menlo,monospace)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.48 var(--font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif)}main{width:100%;max-width:1160px;margin:auto}button,input{font:inherit;cursor:pointer}button{color:inherit;border:1px solid var(--line);border-radius:8px;background:transparent;padding:8px 13px;font-weight:550;min-height:40px}button:hover{background:color-mix(in srgb,currentColor 8%,transparent)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e89636;outline-offset:3px}button[aria-pressed=true],.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}button.primary:hover{opacity:.9;background:var(--ink)}button:disabled{opacity:.4;cursor:default}
+nav,.row,footer,.keys,.choices{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav{display:grid;grid-template-columns:repeat(4,1fr);padding:10px 0 16px;border-bottom:1px solid var(--line)}nav button{display:flex;gap:9px;justify-content:center;align-items:center;font-size:14px}nav span,.micro{font:500 12px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase}.micro{color:var(--teal)}h1{font:500 clamp(31px,4.6vw,57px)/1.07 Georgia,serif;letter-spacing:-.036em;max-width:25ch;margin:12px 0 15px;text-wrap:balance}p{margin:0}a{color:var(--teal);text-underline-offset:3px}section{display:grid;grid-template-columns: .95fr 1.15fr;align-items:center;gap:clamp(22px,4vw,55px);padding:27px 0}article p{max-width:53ch}.lead{font-size:clamp(17px,1.55vw,20px);color:var(--soft)}.lesson{margin-top:24px}.lesson p{margin-top:5px}.lesson b{font-weight:660}.result{border-left:3px solid var(--teal);padding-left:14px;margin-top:18px}.sources{font-size:13px;margin-top:20px;display:flex;gap:14px;flex-wrap:wrap}
+.lab{border-radius:var(--radius);background:var(--pond);color:var(--ice);padding:clamp(16px,2.4vw,28px);font-size:15px;min-width:0}.lab .micro{color:var(--mint)}.lab button{border-color:#63838f;color:var(--ice);font-size:14px}.lab button[aria-pressed=true]{background:var(--mint);color:#0e3639;border-color:var(--mint)}.lab .row,footer{justify-content:space-between}.lab p{line-height:1.45}.sub{color:#c3d6dc;font-size:14px}.row strong{font:500 24px var(--mono);color:var(--mint)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:17px 0;text-align:center}.pair svg{display:block;width:100%;max-width:225px;margin:0 auto 10px}.pair .net{padding:10px 4px;border:1px solid transparent;border-radius:10px}.pair .best{border-color:var(--mint);background:#173f45}.net output{display:block;font:500 clamp(13px,1.5vw,17px) var(--mono);margin-top:5px}.net .win{font-size:14px;color:var(--mint)}.lab input{width:100%;accent-color:var(--mint);margin:10px 0 2px;height:24px}.feedback{border-top:1px solid #42616b;padding-top:14px;margin-top:17px}.feedback b{color:var(--mint)}.lab .warn{color:var(--gold)}.choices{margin:15px 0;gap:7px}.lab .choices button{flex:1;padding:6px;min-height:43px}.slots{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:16px 0}.slots span,.bit,.out,.cell{display:grid;place-items:center;aspect-ratio:1/1;border-radius:6px;background:#244955;color:#d0e7eb;font:500 17px var(--mono)}.slots .on,.cell.used,.out{background:var(--mint);color:#113337}.slots .late,.over{background:var(--gold);color:#132d38}.lab .bit{height:auto;min-width:0;width:100%;font-size:clamp(24px,3vw,34px);line-height:1;padding:0;max-width:78px}.bit[aria-pressed=true]{text-decoration:line-through!important;background:var(--gold)!important;border-color:var(--gold)!important}.bits{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:335px;margin:19px auto}.out{width:46px;font-size:22px}.explain{margin:16px 0 0}.matrix{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:300px;margin:12px auto}.matrix .cell{min-height:0;padding:0;border:0;line-height:1;font-size:16px}.cell.axis{background:none;color:#c3d6dc;font-size:13px}.cell.conflict{background:#664d33;color:var(--gold)}.matrix .picked{outline:2px solid var(--gold);outline-offset:1px}.note{font-size:13px;color:var(--soft)}footer{border-top:1px solid var(--line);padding:15px 0}.keys{margin-left:auto}.keys button{font-size:14px}.fit{display:none}#counter{font-family:var(--mono);font-size:13px}#panel{min-width:0}#demo{min-width:0}
+@media(min-width:951px){main{width:94%;padding-top:24px}.fit{display:inline-block}article{min-height:490px;display:flex;flex-direction:column;justify-content:center}}
+@media(max-width:950px){section{grid-template-columns:1fr;gap:17px;padding:17px 0}.lab{padding:18px}.lesson{margin-top:13px}.lead,article p,h1{max-width:none}.sources{margin-top:14px}h1{margin:6px 0 10px}.pair svg{max-width:172px}.slots{max-width:440px;margin:12px auto}.lab .choices{margin:10px 0}.lesson p{margin-top:2px}.matrix{max-width:265px}nav{padding-bottom:10px}}
+@media(max-width:600px){nav{grid-template-columns:repeat(2,1fr);gap:5px}nav button{font-size:13px;padding:6px 2px;min-height:44px}.note{width:100%}.keys{margin:0;width:100%;justify-content:space-between}.pair{gap:4px}.net .win{font-size:12px}.slots span{font-size:14px}.lab{padding:14px}.lab .choices button{font-size:13px}.lab .row strong{font-size:19px}.matrix{gap:3px}.sources{gap:10px}.pair .net{padding:6px 0}}
+@media print{nav,footer,.fit{display:none}section{break-after:page;grid-template-columns:1fr;gap:12px}.lab{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+:root:fullscreen{background:var(--paper);overflow:auto}@media(max-width:950px){main{width:calc(100% - 24px)}body.embedded main{width:100%}}
+</style></head>
+<body><main id="deck">
+<nav aria-label="Choose a question"></nav>
+<section><article id="panel"></article><div id="demo" class="lab"></div></section>
+<footer><span class="note">Research in progress · Awaiting independent review</span><div class="keys"><button class="fit" id="expand">Full screen</button><button id="back" aria-label="Previous question">← Back</button><span id="counter"></span><button class="primary" id="next">Next →</button></div></footer>
+</main>
+<script>
+'use strict';
+if(window.self!==window.top)document.body.classList.add('embedded');
+const by=id=>document.getElementById(id);
+const chapters=[
+['Networks','petersen','Which network stays connected most often?',
+'Every link has the same chance of breaking. Links break independently. If we keep the number of nodes and links fixed, is one layout always best?',
+'Brand and colleagues identified promising layouts for rare failures. For the two layouts shown, we counted the ways each number of failures can leave the network connected. That lets us compare them at any failure rate.',
+'We’re studying connected networks with at least 30 links, exactly five more links than nodes, and no loops or duplicate links. Our draft predicts a single winner in 13 of every 15 sizes and one switch in the other two.',
+[['Brand et al.','https://arxiv.org/abs/2603.01256'],['Romero','https://doi.org/10.1002/net.70022']]],
+['Scheduling','pinwheel','How long can a task wait?',
+'One task runs per time slot. Each of six tasks must repeat within its own deadline, forever. Can we shorten every deadline above 36 to 36 and still schedule the same sets of tasks?',
+'An earlier example needed a deadline of 36. We found repeating schedules for the cases that work. For the others, we showed that only finitely many slots could be left for the remaining tasks.',
+'Our proposed proof covers every six-task list. The exact limit is 36. For seven tasks, we get 72 when the three shortest deadlines are 3, 4 and 5.',
+[['Earlier example','https://github.com/MathIsEvenEasier/pinwheel-kernel-counterexample'],['Gąsieniec et al.','https://arxiv.org/abs/2111.01784']]],
+['Missing bits','deletion','Can we recover a message after one bit disappears?',
+'We receive a string of 0s and 1s. One bit is missing and we don’t know where. How many messages can we allow while still knowing exactly which one was sent?',
+'Number the bits from the left. Add the positions of the 1s and limit that sum. We group messages by the shorter strings they can produce. Two messages can’t share an output.',
+'Park found the maximum when the limit is the message length plus 3. Our proposed formulas cover plus 4 through plus 7, starting at lengths 4, 4, 5 and 6 respectively. The unrestricted problem is open.',
+[['No (2019)','https://doi.org/10.3390/e21121202'],['Park','https://doi.org/10.5281/zenodo.24507371']]],
+['Seven symbols','seven','How many messages can we tell apart?',
+'There are seven symbols, 0 to 6. Neighbors can be confused, including 6 and 0. If we send longer and longer strings, how fast can the number of safe messages grow?',
+'In 1979 Lovász solved the five-symbol case and set an upper bound for seven. We give more weight to similar messages and check how that weight builds up over 16 steps.',
+'Our test works for one and two symbols per message and for some longer codes. If it worked for every code, it would lower the upper bound from about 3.318 to below 3.313. That step is open.',
+[['Lovász (1979)','https://doi.org/10.1109/TIT.1979.1055985'],['Polak & Schrijver','https://arxiv.org/abs/1808.07438']]]
+];
+let page=0,rate=12,deadline=36,task='F',message='1011',lost=1,ten=true,pick='00';
+const nav=document.querySelector('nav');
+const controls=(options,value,name)=>'<div class="choices">'+options.map(v=>'<button data-'+name+'="'+v+'" aria-pressed="'+(v===value)+'">'+v+'</button>').join('')+'</div>';
+function network(mask){
+ const outer=['01','23','04','12','34'],inner=['24','14','13','03','02'],pos={};
+ [outer,inner].forEach((list,k)=>list.forEach((v,i)=>{const a=i*2*Math.PI/5-Math.PI/2,r=k?49:99;pos[v]=[112+r*Math.cos(a),109+r*Math.sin(a)]}));
+ const nodes=Object.keys(pos).sort();let lines='',dots='',e=0;
+ for(let a of nodes)for(let b of nodes)if(a<b&&![...a].some(c=>b.includes(c))){
+ const [x,y]=pos[a],[X,Y]=pos[b],long=(mask>>e++)&1,clr=long?'#a1f2cf':'#92acb5';
+ lines+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+clr+'" stroke-width="'+(long?2.9:1.7)+'"/>';
+ for(let j=1;j<2+long;j++){let t=j/(2+long);dots+='<circle cx="'+(x+(X-x)*t)+'" cy="'+(y+(Y-y)*t)+'" r="3.5" stroke="#102f3a" stroke-width="1.4" fill="'+clr+'"/>'}
+ }
+ return '<svg viewBox="0 0 224 202" role="img" aria-label="Petersen network with 31 nodes and 36 links">'+lines+dots+nodes.map(v=>'<circle cx="'+pos[v][0]+'" cy="'+pos[v][1]+'" r="5.6" stroke="#102f3a" stroke-width="1.7" fill="#ecf8fb"/>').join('')+'</svg>'
+}
+const coeff=[[1,36,603,6102,40207,169006,369645],[1,36,603,6100,40179,168894,370300]];
+const prob=(i,p)=>coeff[i].reduce((s,c,k)=>s+c*p**k*(1-p)**(36-k),0);
+function net(){
+ by('demo').innerHTML='<div class="micro">31 nodes · 36 links each</div><div class="pair">'+[683,603].map((mask,i)=>'<div class="net" id="n'+i+'">'+network(mask)+'<span class="win" id="w'+i+'"></span><output id="r'+i+'"></output></div>').join('')+'</div><p class="sub">Chance of staying connected, shown above. Green paths have three links. Gray paths have two.</p><div class="row explain"><label for="p">Chance each link fails</label><strong id="pct"></strong></div><input id="p" type="range" min="5" max="40" value="'+rate+'"><div class="row sub"><span>5%</span><span>40%</span></div><p class="feedback" aria-live="polite" id="nettext"></p>';
+ function update(){rate=+by('p').value;const p=rate/100,win=prob(0,p)>prob(1,p)?0:1;by('pct').textContent=rate+'%';
+ for(let i=0;i<2;i++){by('n'+i).classList.toggle('best',i===win);by('w'+i).textContent='Layout '+('AB'[i])+(i===win?' · Leads':'');by('r'+i).textContent=(100*prob(i,p)).toFixed(7)+'%'}
+ by('nettext').innerHTML='<b>Layout '+('AB'[win])+' wins.</b> Try 24% and 25%. The lead is small and changes sides between those two values.'}
+ by('p').oninput=update;update()
+}
+function schedule(){
+ const word='ACBABCAFBACABDACBABCAEBACABCADBACABE',gaps=[...word].flatMap((a,i)=>a===task?[i]:[]),gap=Math.max(...gaps.map((v,i)=>(gaps[i+1]??gaps[0]+word.length)-v)),limit=[3,4,5,20,22,deadline]['ABCDEF'.indexOf(task)];
+ by('demo').innerHTML='<div class="micro">One cycle · Read each row left to right</div><div class="slots" aria-label="36 slots, then repeat">'+[...word].map(a=>'<span class="'+(a===task?(gap>limit?'late':'on'):'')+'">'+a+'</span>').join('')+'</div><p class="sub">Choose a task to see its longest gap, including the return to the start.</p>'+controls([...'ABCDEF'],task,'task')+'<p>Task '+task+' &nbsp;·&nbsp; Longest gap <b>'+gap+'</b> &nbsp;·&nbsp; Deadline <b>'+limit+'</b></p><div class="explain">Deadline for F</div>'+controls([35,36,100],deadline,'deadline')+'<p class="feedback" aria-live="polite">'+(deadline<36?'<b class="warn">F is one slot late.</b> This cycle fails. A separate proof rules out every other schedule at 35.':deadline===36?'<b>All six tasks fit.</b> F occurs once every 36 slots. Lower its deadline to 35 to see what changes.':'<b>All six tasks fit.</b> F can wait 100 slots, but this schedule only needs 36.')+'</p>'
+}
+function deletion(){
+ const words=['0000','1100','1011'],cut=(s,i)=>s.slice(0,i)+s.slice(i+1),out=cut(message,lost),dec=words.filter(s=>[...s].some((_,i)=>cut(s,i)===out));
+ by('demo').innerHTML='<div class="micro">4 bits · Position sum at most 8</div><p class="explain">Choose one of the three allowed messages.</p>'+controls(words,message,'message')+'<p class="sub">The 1s have a position sum of '+[...message].reduce((s,b,i)=>s+(i+1)*Number(b),0)+'. Select a bit to delete.</p><div class="bits">'+[...message].map((a,i)=>'<button class="bit" data-bit="'+i+'" aria-label="Delete bit '+(i+1)+'" aria-pressed="'+(i===lost)+'">'+a+'</button>').join('')+'</div><div class="row"><span>Received</span><div class="keys">'+[...out].map(a=>'<span class="out">'+a+'</span>').join('')+'</div></div><p class="feedback" aria-live="polite"><b>Only '+dec[0]+' can produce '+out+'.</b> Try all four deletions. The three messages never share a result.</p><p class="sub explain">What can go wrong? Adding 1000 would make 000 ambiguous. Both 0000 and 1000 can produce it. A separate proof rules out every set of four allowed messages.</p>'
+}
+function symbols(){
+ const words=ten?'00 02 14 20 22 34 41 46 53 65'.split(' '):'00 02 05 20 22 25 50 52 55'.split(' ');
+ if(!words.includes(pick))pick='00';
+ let grid='<span></span>',tag=i=>'<span class="cell axis">'+i+'</span>';
+ for(let j=0;j<7;j++)grid+=tag(j);
+ for(let i=0;i<7;i++){grid+=tag(i);for(let j=0;j<7;j++){const v=''+i+j,near=[0,1].every(k=>[0,1,6].includes(Math.abs(v[k]-pick[k])));
+ grid+=words.includes(v)?'<button class="cell used '+(v===pick?'picked':'')+'" data-pick="'+v+'" aria-label="Show neighbors of '+v+'">'+(v===pick?'◎':'●')+'</button>':'<span class="cell '+(near?'conflict':'')+'">'+(near?'×':'')+'</span>'}}
+ by('demo').innerHTML='<div class="micro">Two-symbol messages · 49 possible pairs</div>'+controls(['9 messages','10 messages'],ten?'10 messages':'9 messages','code')+'<p class="sub">Row = first symbol. Column = second. Select a dot.</p><div class="matrix">'+grid+'</div><p class="sub" aria-live="polite">Selected <b>'+pick+'</b>. Each × could be confused with it. None is another chosen pair.</p><p class="feedback"><b>'+(ten?'Ten messages fit.':'Three choices twice gives nine.')+'</b> '+(ten?'Choosing pairs together beats the nine we get by using three safe symbols twice.':'Switch to ten. Changing which pairs we use lets us add one more message.')+'</p>'
+}
+const labs=[net,schedule,deletion,symbols];
+function show(n){
+ page=(n+4)%4;const [name,slug,title,ask,how,found,refs]=chapters[page];
+ nav.innerHTML=chapters.map((c,i)=>'<button data-page="'+i+'" aria-pressed="'+(page===i)+'"><span>0'+(i+1)+'</span>'+c[0]+'</button>').join('');
+ by('panel').innerHTML='<div class="micro">Question 0'+(page+1)+' / 04</div><h1>'+title+'</h1><p class="lead">'+ask+'</p><div class="lesson"><div class="micro">Our approach</div><p>'+how+'</p></div><div class="lesson result"><div class="micro">'+(['Draft argument · Full write-up pending','Proposed proof · Computer checked cases','Proposed proof · Finite checks and induction','Open · Special cases only'][page])+'</div><p>'+found+'</p></div><div class="sources">'+[...refs,['Evidence ↗','https://github.com/danieldutu/conjectures/blob/main/presentation/README.md#'+slug],['Our earlier draft ↗','https://github.com/danieldutu/conjectures/blob/main/output/pdf/'+slug+'.pdf']].map(([label,url])=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+'</a>').join('')+'</div>';
+ by('counter').textContent=(page+1)+' / 4';by('next').textContent=page===3?'Start again ↻':'Next →'; by('back').disabled=page===0;labs[page]();
+}
+by('deck').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.page!=null){show(+d.page);nav.children[page].focus({preventScroll:true});return}
+ if(b.id==='next'||b.id==='back'){show(page+(b.id==='next'?1:-1));window.scrollTo(0,0);return}
+ if(b.id==='expand'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{by('expand').textContent='Use browser full screen'});return}
+ if(d.task)task=d.task;if(d.deadline){deadline=+d.deadline;task='F'}if(d.message)message=d.message;if(d.bit!=null)lost=+d.bit;if(d.code)ten=d.code==='10 messages';if(d.pick)pick=d.pick;
+ labs[page]();const key=Object.keys(d)[0];if(key)by('demo').querySelector('[data-'+key+'="'+d[key]+'"]')?.focus({preventScroll:true})
+};
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||(e.key==='ArrowLeft'&&page)){e.preventDefault();show(page+(e.key==='ArrowRight'?1:-1));window.scrollTo(0,0)}});
+if(!document.fullscreenEnabled)by('expand').style.display='none';
+document.addEventListener('fullscreenchange',()=>by('expand').textContent=document.fullscreenElement?'Exit full screen':'Full screen');
+show(0);
+</script></body></html>

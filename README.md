@@ -6,6 +6,10 @@
 
 Two proposed proofs, one counterexample and an [open question about the seven-cycle](seven/). These are **unrefereed research notes**. The computations use only Python’s standard library. The arguments have no formal verification, and the [literature screen](notes/prior-art.md) leaves priority open.
 
+**[Download the interactive presentation](https://raw.githubusercontent.com/danieldutu/conjectures/main/presentation/index.html)** · [How to open it and check each example](presentation/)
+
+The original questions and PDFs below describe the first stage of the project. The [research update](presentation/README.md) covers the six-task deadline cap, a seven-task family, two further deletion limits, positive Petersen subdivisions and conditional blocks for the seven-cycle. It separates the reproducible results from the larger network argument still in preparation.
+
 ## 01 · Can six recurring tasks live with a 36-slot limit?
 
 One task runs per slot. The first three tasks must recur within 3, 4 and 5 slots. If the remaining three deadlines allow a schedule, can we shorten every deadline above 36 to 36?

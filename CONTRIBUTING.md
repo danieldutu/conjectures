@@ -12,6 +12,6 @@ Keep the original question visible when a result changes its status. Separate wr
 
 ## Authorship and tools
 
-The project was initiated under [@danieldutu](https://github.com/danieldutu). GPT-6.3 Astra assisted with literature screening, conjecture formulation, planning, mathematical arguments and integration. Muse Ember 1.1 workers developed searches, alternative checks and proof critiques. Two implementations produced by different workers may share assumptions. They do not constitute independent peer review.
+The project was initiated under [@danieldutu](https://github.com/danieldutu). GPT-6.3 Astra assisted with literature screening, conjecture formulation, planning, mathematical arguments and integration. Muse Ember 1.1 workers developed searches, alternative checks and proof critiques. Claude Fable 5.2 assisted with an internal review of the follow-up arguments and their scope. Two implementations produced by different workers may share assumptions. They do not constitute independent peer review.
 
 To cite an experiment, link to its directory at a specific commit and cite the sources in the note. The [literature screen](notes/prior-art.md) records related results and remaining uncertainty about priority.
