@@ -30,6 +30,7 @@ def main():
         raise SystemExit("Use Python 3.9+ with assertions enabled.")
     notes = [*ROOT.glob("*.md"), *ROOT.glob("[a-z]*/*.md")]
     notes.extend(ROOT.glob("extensions/pinwheel/*.md"))
+    notes.extend(ROOT.glob("extensions/deletion/*.md"))
     for note in notes:
         if note.name == "AGENTS.md":
             continue
@@ -50,6 +51,9 @@ def main():
     run("checks/cutoff.py")
     run("deletion/test_deletion_search.py")
     run("deletion/deletion_check.py", "deletion/results.json")
+    run("extensions/deletion/columns.py")
+    run("extensions/deletion/crosscheck.py")
+    run("extensions/deletion/small.py")
     print("03   Petersen subdivisions")
     run("petersen/test_petersen.py")
     run("checks/petersen.py")

@@ -28,7 +28,7 @@ Number the bits from the left, starting at one. Keep only the words whose ones o
 
 *Figure 2.* At length four these three words give six distinct received strings. Each identifies a unique original message. The exact packing search matches the formula for every length from 4 through 20.
 
-[Paper (PDF)](output/pdf/deletion.pdf) · [Read the argument](notes/cutoff-proof.md) · [Test the obstruction](checks/cutoff.py) · [Inspect the exact search](deletion/)
+[Paper (PDF)](output/pdf/deletion.pdf) · [Read the argument](notes/cutoff-proof.md) · [Test the obstruction](checks/cutoff.py) · [Inspect the exact search](deletion/) · [Equality and the fifth cutoff](extensions/deletion/)
 
 ## 03 · Can one network layout win at every failure count?
 

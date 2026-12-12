@@ -12,4 +12,6 @@ These are the work plans for the second round. The [first-round papers](../paper
 
 The [scheduling follow-up](../extensions/pinwheel/) proposes a classification of all three-task prefixes with exactly two recurrent states after a free slot. It includes [minimum cycle lengths and counts](../extensions/pinwheel/cycles.md) and a [conditional two-cost result](../extensions/pinwheel/weighted.md). The latter has a regime whose realization by a scheduling instance remains open.
 
+The [coding follow-up](../extensions/deletion/) proposes a classification at the fourth cutoff and an exact size at the fifth. The [finite-state argument](../extensions/deletion/finite-lemma.md) uses induction to pass from the computation to unbounded lengths. The proposed classification at the fifth cutoff remains open.
+
 The plans separate attempts to break the arguments from searches for extensions. Computational claims need a reproducible procedure with explicit ranges. A versioned prior result takes precedence over a rediscovery. See [the review guide](../CONTRIBUTING.md) to report either kind of correction.
