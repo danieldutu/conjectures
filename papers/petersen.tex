@@ -1,0 +1,65 @@
+\input{format.tex}
+\begin{document}
+\head{03\quad NETWORK RELIABILITY}
+\titleblock{When the most reliable Petersen\\subdivision depends on the failure rate}
+\textbf{Abstract.} Replace each edge of the Petersen graph by a path of one of two consecutive lengths. We ask whether a single placement of the longer paths maximizes the connected spanning outcomes at every failure count. An exact polynomial enumeration gives four exceptions at base length one and two exceptions at every greater length. In each exception a comparison near the endpoints rules out a uniformly most reliable subdivision of this core, even allowing unbalanced lengths.
+
+\heading{1\quad Question and scope}
+Fix integers $b\ge1$ and $0\le r\le14$. There are $M=15b+r$ links. For a set $L$ of $r$ edges of the Petersen graph $P$, put a path of length $b+1$ on each edge in $L$ and a path of length $b$ on each other edge. Denote by $C_k(L,b)$ the number of $k$-link deletion sets that leave every vertex connected, including the internal vertices of the paths.
+
+\textbf{Computational result.} The remainders for which no placement maximizes all $C_k$ simultaneously are
+\[
+\begin{array}{c|c}
+\hbox{Base length} & \hbox{Exceptional remainders}\\ \hline
+ b=1 & 5,6,7,9 \\
+ b\ge2 & 6,9 .
+\end{array}
+\]
+For each other remainder one placement works throughout its indicated range. This disproves the proposed existence of one placement per remainder for all lengths and failure counts. We build on the study of long-chain placement in [1]. The published candidates in [2] are prior work. Our comparison tests a stronger, simultaneous criterion.
+
+\heading{2\quad Reducing the enumeration to a fixed core}
+Two deletions on one path separate at least one internal vertex. With at most one deletion on each path, the remaining path fragments attach to the original endpoints. Thus the outcome is connected exactly when deleting the set $F$ of affected edges from $P$ leaves the core connected. Count such sets of size $k$ with $|F\cap L|=j$ as $n_{k,j}(L)$. Each affected path contributes its length in choices, giving
+\[
+ C_k(L,b)=\sum_{j=0}^k n_{k,j}(L)\, b^{k-j}(b+1)^j .
+\]
+The core requires at least nine of its fifteen edges. For $k=0,\ldots,6$ the numbers of admissible $F$ are $1,15,105,445,1230,2172,2000$. Thus $C_0,C_1,C_2$ are placement independent, and $C_6$ counts spanning trees.
+
+Use the two-element subsets of five symbols as vertices, adjacent when disjoint. The 120 symbol permutations preserve every table. The calculation takes one representative per orbit and verifies that the orbit sizes sum to the number of placements at each $r$.
+\finish{1/2}
+\newpage
+\head{03\quad NETWORK RELIABILITY}
+\heading{3\quad Certificates and the four exceptions}
+A mask sets bit zero for the first edge below and continues in the displayed order. The members of the two-element subsets are written without braces.
+\begin{center}\small\ttfamily
+01-23 01-24 01-34 02-13 02-14 02-34 03-12 03-14\\
+03-24 04-12 04-13 04-23 12-34 13-24 14-23
+\end{center}
+For $r=0,1,2,3,4,8,10,11,12,13,14$ the respective winning masks are
+\[
+0,\ 1,\ 9,\ 73,\ 649,\ 1771,\ 15261,\ 7647,\ 4095,\ 8191,\ 16383.
+\]
+Subtract each rival polynomial from the corresponding winner, for every $k$, and substitute $b=1+t$. Every coefficient is nonnegative. For the other four remainders, the same test shows that $A$ below maximizes $C_3$ and beats every other orbit strictly at $C_4$ (positive constant term). Yet a rival $B$ beats $A$ at $C_6$ for $b=1$.
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{r|rr|rr|r}
+$r$ & Mask $A$ & Mask $B$ & $C_6(A,1)$ & $C_6(B,1)$ & Difference $B-A$\\\hline
+5 & 5393 & 651 & 10,125 & 10,168 & 43\\
+6 & 683 & 603 & 13,623 & 13,689 & 66\\
+7 & 747 & 731 & 18,095 & 18,096 & 1\\
+9 & 6043 & 1759 & 31,125 & 31,212 & 87
+\end{tabular}
+\end{center}
+For $r=6,9$ the coefficients of $C_6(B,b)-C_6(A,b)$ in increasing powers of $t=b-1$ are $(66,212,241,116,20)$ and $(87,262,277,124,20)$. For $r=5,7$, subtracting every rival from $A$ at each $k$ gives nonnegative coefficients in $b-2$. This gives the fixed-length classification.
+
+\heading{4\quad Endpoint obstruction}
+For equal independent link failure probability $p$, reliability is
+$R(p)=\sum_{k=0}^6 C_k p^k(1-p)^{M-k}$. In each exception $A$ wins near zero up to symmetry by the first differing count, either $C_3$ or $C_4$. But $B$ wins against $A$ near one by $C_6$. No single placement wins throughout. Failure of simultaneous coefficient dominance alone would not have implied this.
+
+For arbitrary positive path lengths $\ell_i$ summing to $M$, $C_2={M\choose2}-\sum_i{\ell_i\choose2}$. Moving one link from a longest path to a shortest increases this count whenever the gap is at least two. Thus any unbalanced subdivision loses near zero. The nonexistence conclusion extends to all lengths on this core. No comparison with other cores is asserted.
+
+\heading{References and replay}
+\refentry{https://arxiv.org/abs/2603.01256}{[1] Brand, Cohen, Haber and Barzel. On the most reliable graphs with fixed redundancy (2026).}
+\refentry{https://github.com/RotemBrand/cubics_db/tree/b6143fb69b74a2a5e5e2bfeb0970ea7be2cd0f54}{[2] Rotem Brand. Cubic Graphs Reliability Database, snapshot b6143fb.}
+{\small Run \texttt{python3 -B verify.py --full}. A second calculation using cuts and subset sums checks the tables for all 32,768 labelled placements. See \linknote{petersen}.}\par
+\credit
+\finish{2/2}
+\end{document}

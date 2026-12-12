@@ -1,6 +1,6 @@
 ![Conjectures — A notebook in discrete mathematics](figures/cover.svg)
 
-[Research plans](RESEARCH.md) · [Prior work](notes/prior-art.md) · [How to review](CONTRIBUTING.md) · [Citation](CITATION.cff)
+[Working papers](papers/) · [Research plans](RESEARCH.md) · [Prior work](notes/prior-art.md) · [How to review](CONTRIBUTING.md) · [Citation](CITATION.cff)
 
 # Three conjectures in discrete mathematics
 
@@ -16,7 +16,7 @@ One task runs per slot. The first three tasks must recur within 3, 4 and 5 slots
 
 *Figure 1.* Read columns from left to right and repeat. Each row gives the task and its largest gap. The middle triple is the [known sharp example](https://github.com/MathIsEvenEasier/pinwheel-kernel-counterexample). Our proposed classification lets all three deadlines vary.
 
-[Read the argument](notes/pinwheel-proof.md) · [Check the frontier](checks/frontier.py) · [Inspect the search](pinwheel/)
+[Paper (PDF)](output/pdf/pinwheel.pdf) · [Read the argument](notes/pinwheel-proof.md) · [Check the frontier](checks/frontier.py) · [Inspect the search](pinwheel/)
 
 ## 02 · Can one more word survive a deletion?
 
@@ -28,7 +28,7 @@ Number the bits from the left, starting at one. Keep only the words whose ones o
 
 *Figure 2.* At length four these three words give six distinct received strings. Each identifies a unique original message. The exact packing search matches the formula for every length from 4 through 20.
 
-[Read the argument](notes/cutoff-proof.md) · [Test the obstruction](checks/cutoff.py) · [Inspect the exact search](deletion/)
+[Paper (PDF)](output/pdf/deletion.pdf) · [Read the argument](notes/cutoff-proof.md) · [Test the obstruction](checks/cutoff.py) · [Inspect the exact search](deletion/)
 
 ## 03 · Can one network layout win at every failure count?
 
@@ -40,7 +40,7 @@ Replace the 15 edges of a Petersen graph with paths. Each path gets $b$ links, a
 
 *Figure 3.* With seven longer paths and $b=1$, the best layout for four failures loses by a single spanning tree at six failures.
 
-[Read the classification](petersen/) · [Compare prior candidates](notes/petersen-prior.md) · [Check all labelled placements](checks/petersen.py)
+[Paper (PDF)](output/pdf/petersen.pdf) · [Read the classification](petersen/) · [Compare prior candidates](notes/petersen-prior.md) · [Check all labelled placements](checks/petersen.py)
 
 ## Reproduce the results
 

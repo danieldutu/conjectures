@@ -1,0 +1,16 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=25mm,footskip=11mm]{geometry}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\pagestyle{empty}
+\newcommand{\red}[1]{\special{color push rgb 0.67 0.20 0.10}#1\special{color pop}}
+\newcommand{\head}[1]{\par{\footnotesize\ttfamily\red{CONJECTURES\quad /\quad #1}\hfill DANIELDUTU\quad /\quad 12 DEC 2026}\par\vspace{5pt}\hrule\vspace{9pt}}
+\newcommand{\heading}[1]{\par\vspace{4pt}{\large\bfseries #1}\par\nopagebreak}
+\newcommand{\titleblock}[1]{{\fontsize{25}{28}\selectfont #1\par}\vspace{5pt}}
+\newcommand{\finish}[1]{\par\vfill\hrule\vspace{1pt}{\footnotesize\ttfamily\href{https://github.com/danieldutu/conjectures}{github.com/danieldutu/conjectures}\hfill UNREFEREED DRAFT\quad #1}\par}
+\newcommand{\credit}{{\small\itshape Prepared for the danieldutu research notebook with GPT-6.3 Astra and Muse Ember 1.1. No peer review, formal verification or priority claim.}\par}
+\newcommand{\refentry}[2]{\par{\small\href{#1}{\red{#2}}}\par}
+\newcommand{\linknote}[1]{\href{https://github.com/danieldutu/conjectures/tree/5db745ae20c67a9e23ee90cf4aa7d94eb014655c/#1}{\red{source and checks}}}

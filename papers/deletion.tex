@@ -1,0 +1,54 @@
+\input{format.tex}
+\begin{document}
+\head{02\quad CODING THEORY}
+\titleblock{A fourth position-sum cutoff for\\binary single-deletion codes}
+\textbf{Abstract.} We propose that the maximum size at length $n\ge4$ with position sum at most $n+4$ is $q(n+4)-3$, where $q$ counts partitions into distinct positive parts. Padding and grouping by extensions leave a gap of one word. We close the gap in the proposed argument by examining representatives of weight two and three.
+
+\heading{1\quad The lower bound}
+List a word by the positions of its ones, starting at 1. Its position sum is the sum of that list. A code corrects one deletion if distinct words have disjoint sets of one-bit deletion outputs. Write $m=n+4$.
+
+Following the insertion observation in [1,2], distinct one-bit extensions of a length-$h$ word of weight $w$ increase its sum by precisely $0,1,\ldots,h+1$, once each. Inserting a zero adds the number of ones on its right. Inserting a one adds $w+1$ plus the number of zeros on its left. Passing equal bits changes neither the extension nor the increment.
+
+Consequently, two words of sum $m$ cannot have a common deletion output. Every output from this layer has sum at least $m-n=4$. Add zero and $(1,2)$, with respective output sums $\{0\}$ and $\{1,3\}$. Exactly five distinct-part partitions of $m$ have a part exceeding $n$. Removing that part leaves one of the empty partition, $(1),(2),(3),(1,2)$. The resulting code has $q(m)-5+2=q(m)-3$ words.
+
+\heading{2\quad A partition and the equality case}
+Park [2] treats the cutoff $n+3$. Here we adapt his use of low weights to the partition of No [1]. Replace any weight-one codeword by zero. At most one such word can occur and it excludes zero. The change is safe since words of weight at least two cannot give the all-zero output.
+
+Append three zeros to each word. This preserves disjointness. For one appended zero, a collision either cancels a common trailing zero or deletes the appended zero from one word. In the latter case the length-$(n-1)$ prefix of the original word is a shared output, unless both appended zeros were deleted, which gives identical words. Iterate.
+
+Each padded word has length $m-1$ and a unique one-bit extension of sum $m$. Group by that extension. There are $q(m)$ possible indices. Two distinct deletions of one extension share the output obtained by deleting both positions. Thus at most one word can represent each group.
+
+The index $(m)$ supplies zero. The indices $(1,n+3)$ and $(2,n+2)$ can supply only singletons, since retaining the large part leaves a one past position $n$. Hence the size is at most $q(m)-2$. Suppose this upper bound is attained. Every remaining group must be represented. We suppress the three padding zeros from now on.
+\finish{1/2}
+\newpage
+\head{02\quad CODING THEORY}
+\heading{3\quad The forced pair sequence}
+For $3\le i\le\lfloor (n+3)/2\rfloor$, the group $(i,m-i)$ must contribute a pair. Deleting a zero gives only the following options, discarding repeated or out-of-range coordinates.
+\[
+ A_i=(i,m-i),\quad B_i=(i,m-i-1),\quad C_i=(i-1,m-i-1).
+\]
+A pair $(a,b)$ produces singleton positions $a,b-1$. Now $A_3$ exceeds the length. Inductively $A_i$ would repeat the second singleton of either $B_{i-1}$ or $C_{i-1}$. Also $B_{i-1}$ and $C_i$ share their first singleton. The choices must be a run of $C$'s followed by a run of $B$'s, either possibly empty.
+
+\textbf{Obstruction.} Suppose both $C_3=(2,n)$ and $C_4=(3,n-1)$ occur. Group $(1,2,n+1)$ must supply $(1,2)$, since $(1,n)$ and $(1,2,n)$ share respectively $(n-1)$ and $(1,n-1)$ with $C_3$. Now consider group $(1,3,n)$. Its three possible triples all conflict.
+\begin{center}
+\begin{tabular}{ccc}
+\hline
+Representative & Common output & Earlier word\\\hline
+$(1,3,n)$ & $(2,n-1)$ & $C_3$\\
+$(1,3,n-1)$ & $(2,n-2)$ & $C_4$\\
+$(1,2,n-1)$ & $(1,2)$ & $(1,2)$\\\hline
+\end{tabular}
+\end{center}
+Its possible pairs $(2,n-1),(1,n-1),(1,3)$ each produce singleton 1 or 2, already taken. This proves the obstruction. For odd $n=2s+1\ge5$, the last index $s+2$ makes $B_{s+2}$ repeat a coordinate. This forces all $C$'s, a contradiction.
+
+\heading{4\quad Even lengths}
+Let $n=2s\ge4$. For $2\le j\le s+1$ put $d=n+3-j$. We show that each group $(1,j,d)$ needs an output $(1,\ell)$ with $2\le\ell\le s$. The unchanged triple is out of range for $j=2$. For $j\ge3$ deleting its first bit yields $(j-1,d-1)$, also obtained from $B_j=(j,d)$ or $C_j=(j-1,d)$ by deleting a zero. The other triples $(1,j,d-1)$ and $(1,j-1,d-1)$ give the desired output by deleting the last one. The first is invalid at $j=s+1$, the second at $j=2$.
+
+If every pair choice is $B$, the singleton positions $3,\ldots,2s-1$ are used. Any extra pair is $(1,2),(1,3)$ or $(2,3)$, each giving $(1,2)$. If $C_3$ occurs, $(1,2)$ is forced as above. At $s=2$ no singleton remains. For $s\ge3$ the other choices are $B$, leaving only singleton 3. Thus only $(3,4)$ could be added. Among our groups this requires deleting the first one with $j=4,d=5$, hence $n=6$. But $B_4=(4,5)$ then also gives $(3,4)$. So $s$ groups need distinct outputs from just $s-1$ possibilities. This contradiction proves the bound.
+
+\refentry{https://doi.org/10.3390/e21121202}{[1] A. No. Nonasymptotic upper bounds on binary single deletion codes (2019).}
+\refentry{https://doi.org/10.5281/zenodo.24507371}{[2] J. Park. An exact bound for single-deletion codes with position sum at most $n+3$ (2026).}
+{\small Exact search through $n=20$ and group checks through 28. See \linknote{deletion}.}\par
+\credit
+\finish{2/2}
+\end{document}

@@ -1,0 +1,61 @@
+\input{format.tex}
+\begin{document}
+\head{01\quad SCHEDULING}
+\titleblock{Three minimal tails for pinwheel\\schedules beginning with $(3,4,5)$}
+\textbf{Abstract.} A deadline bounds the gap between successive executions of a task. We propose a complete description of feasible six-task instances with first three deadlines $3,4,5$. The argument uses just two states at the slots available to the remaining tasks. It implies that clipping deadlines at 36 preserves feasibility on this slice.
+
+\heading{1\quad Statement and schedules}
+One task runs in each integer slot. Each task of period $p$ must occur in every block of $p$ consecutive slots. Write $A,B,C,D,E,F$ for the tasks with periods $3,4,5,x,y,z$ where $5\le x\le y\le z$ are integers.
+
+\textbf{Proposed theorem.} An infinite schedule exists if and only if $(x,y,z)$ is at least one of the following triples coordinate by coordinate. Each displayed word repeats cyclically.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{rl}
+\hline
+\textit{Minimal tail}&\textit{One cycle}\\\hline
+$(14,28,28)$ & \verb|BACABDACBABCAFBACABDACBABCAE|\\
+$(20,22,36)$ & \verb|ACBABCAFBACABDACBABCAEBACABCADBACABE|\\
+$(22,22,22)$ & \verb|BACABFACBABCADBACABEACBABCAFBACABDACBABCAE|\\\hline
+\end{tabular}\end{center}
+Measuring gaps across the join gives exactly the six periods in each row. Increasing a period preserves the word, proving sufficiency. The middle threshold for a fixed five-task prefix was established in [2]. The question here allows all three remaining periods to vary.
+
+\heading{2\quad What can happen between tail slots?}
+We may assume periodicity. After all tasks have occurred, the vector of their ages (times since last execution) takes finitely many values. Between repetitions of a vector every task must run, since an omitted task would get older. Repeat that block.
+
+Call a slot running $D,E$ or $F$ a tail slot. Immediately afterwards the ages of $A,B,C$ are distinct positive integers below $3,4,5$ respectively. Of eight triples, $(1,2,3)$ and $(1,2,4)$ leave all three tasks due within two slots. Each of $(1,3,4),(2,1,4),(2,3,1),(2,3,4)$ leaves two or more due next. Both situations are impossible. The remaining states are $X=(1,3,2)$ and $Y=(2,1,3)$.
+
+\begin{center}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c|cc}
+& To $X$ & To $Y$ \\ \hline
+From $X$ & $8$ \quad \texttt{BACABCA.} & $6$ \quad \texttt{BACAB.}\\
+From $Y$ & $8$ \quad \texttt{ACBABCA.} & $8$ \quad \texttt{ACBACAB.}
+\end{tabular}\end{center}
+\textit{Table 1.} Minimum elapsed slots and realizing words. A dot is the next tail slot, included in the elapsed time. The starting tail slot is excluded.
+\finish{1/2}
+\newpage
+\head{01\quad SCHEDULING}
+\heading{3\quad Lower bounds on elapsed time}
+From $X$ the deadlines force \texttt{BAC} followed by \texttt{AB} or \texttt{BA}, since both $A$ and $B$ are due by slot 5. A tail at 6 can only end in $Y$. Slot 7 would need $C$ at 5 or 4. From $Y$ the deadlines force \texttt{ACBA}. A tail at 5 gives the impossible $(1,2,3)$. A tail at 6 needs $C$ at 4 or 3, and one at 7 needs $B$ or $C$ at 4. This verifies the minima.
+
+Call $X$ to $Y$ short and every other transition long. Two short transitions cannot be consecutive. The minimum costs of two through six successive transitions are therefore bounded below by $14,20,28,34,42$ slots. Three transitions costing at most 21 must be short, long, short. Five costing at most 35 must alternate starting and ending short.
+
+\heading{4\quad Necessity}
+Index the tail slots only. For $x<14$ no other tail task fits between two $D$ occurrences. For $14\le x<20$ every two successive tail slots contain $D$. Around any $F$, both neighbors are $D$. The nearest $E$ on each side must span at least four transitions, giving $y\ge28$.
+
+For $x\ge22$ the third row applies. Assume $20\le x\le21$. If $y\ge28$ the first row applies. Otherwise both $D$ and $E$ appear in every three consecutive tail slots. Each of the three overlapping triples containing an $F$ contains both. This leaves two possible blocks.
+\[
+  \hbox{I}\quad D\ E\ F\ D\ E\qquad\qquad \hbox{II}\quad E\ D\ F\ E\ D .
+\]
+The two three-transition gaps of $D,E$ start one step apart, so cannot both start short. Thus $y\ge22$. Suppose $z\le35$. With $F$ at index 0 the next $F$ lies at 3, 4 or 5.
+
+\textbf{Type II.} The $D$ gap from $-1$ to 2 forces the steps starting at 0 and 2 to be long. This excludes a next $F$ at 5. A next $F$ at 3 has $E,D$ before it and hence $E,D$ at 4,5. One at 4 has $D,E$ before it and hence $D,E$ at 5,6. Both force a $D$ gap from 2 to 5 starting long, impossible.
+
+\textbf{Type I.} Every $F$ now has type I. The $D$ gap from $-2$ to 1 forces the step at 1 long. A next $F$ at 3 needs a $D$ gap from 1 to 4 starting short. One at 4 requires $D$ at 2, occupied by $E$. One at 5 forces alternating steps with the step at 3 long, yet $D$ at 3 and 6 requires it short. Thus $z\ge36$, giving the middle row. This proves necessity.
+
+\heading{References and replay}
+\refentry{https://arxiv.org/abs/2111.01784}{[1] G\k{a}sieniec, Smith and Wild. Towards the 5/6-Density Conjecture of Pinwheel Scheduling.}
+\refentry{https://github.com/MathIsEvenEasier/pinwheel-kernel-counterexample}{[2] MathIsEvenEasier. The Pinwheel Kernel Conjecture. Six-task counterexample (2026).}
+{\small Run \texttt{python3 -B checks/frontier.py} to check the words and 5,984 bounded tails. See \linknote{pinwheel}.}\par
+\credit
+\finish{2/2}
+\end{document}
