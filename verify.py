@@ -29,8 +29,7 @@ def main():
     if not __debug__ or sys.version_info < (3, 9):
         raise SystemExit("Use Python 3.9+ with assertions enabled.")
     notes = [*ROOT.glob("*.md"), *ROOT.glob("[a-z]*/*.md")]
-    notes.extend(ROOT.glob("extensions/pinwheel/*.md"))
-    notes.extend(ROOT.glob("extensions/deletion/*.md"))
+    notes.extend(ROOT.glob("extensions/*/*.md"))
     for note in notes:
         if note.name == "AGENTS.md":
             continue
@@ -58,6 +57,8 @@ def main():
     run("petersen/test_petersen.py")
     run("checks/petersen.py")
     run("checks/fixed_base.py")
+    run("extensions/petersen/trees.py")
+    run("extensions/petersen/verify.py")
     print("04   Seven-cycle walk inequality")
     run("seven/check.py")
     if args.full:

@@ -40,7 +40,7 @@ Replace the 15 edges of a Petersen graph with paths. Each path gets $b$ links, a
 
 *Figure 3.* With seven longer paths and $b=1$, the best layout for four failures loses by a single spanning tree at six failures.
 
-[Paper (PDF)](output/pdf/petersen.pdf) · [Read the classification](petersen/) · [Compare prior candidates](notes/petersen-prior.md) · [Check all labelled placements](checks/petersen.py)
+[Paper (PDF)](output/pdf/petersen.pdf) · [Read the classification](petersen/) · [Compare prior candidates](notes/petersen-prior.md) · [Check all labelled placements](checks/petersen.py) · [Beyond the Petersen core](extensions/petersen/)
 
 ## 04 · How many messages can a seven-position dial carry?
 
