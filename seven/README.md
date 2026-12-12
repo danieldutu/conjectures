@@ -7,6 +7,14 @@ Imagine a noisy dial with seven positions. The receiver can confuse neighbors, i
 
 Write $d$ for cyclic distance and $A$ for a nonempty set of such messages of length $n$. Write $\alpha_n$ for the largest possible size and $\Theta(C_7)=\sup_{n\ge1}\alpha_n^{1/n}$. The [bounds ledger](https://teorth.github.io/optimizationproblems/constants/9a.html) lists [Lovász's 1979 upper bound](https://doi.org/10.1109/TIT.1979.1055985) of approximately 3.317667. Our target is a **strict improvement**. A proof would still leave the exact capacity open.
 
+## What is at stake?
+
+A single setting carries at most three distinguishable messages. Each selected setting needs a gap after it on a circle of seven, and $0,2,5$ work. Using this scheme twice sends nine messages. Yet the [ten dots on the right](../figures/seven.svg) give ten distinguishable messages in two uses. A code can gain by treating the two settings together. Could longer blocks keep gaining until they approach the upper bound?
+
+[Lovász solved the five-position version](https://doi.org/10.1109/TIT.1979.1055985) exactly. For seven positions, the same method gives an upper bound. The proposed inequality would show that **no sequence of ever longer codes can approach that bound**. This question survives even if we know the exact answers for many short lengths.
+
+The numerical improvement would be about 0.154% in the growth factor. Over 1,000 positions the old ceiling on the number of messages would be about 4.66 times the proposed one, since the ratio is $(7h^2/1.570)^{1000}$ with $h$ defined below. This compares two mathematical ceilings. It gives no new encoder, measured throughput gain or exact capacity.
+
 ## A falsifiable claim
 
 On $A$ put $W_{xy}=\prod_i b(d(x_i,y_i))$, with weights
