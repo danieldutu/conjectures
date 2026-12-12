@@ -6,7 +6,9 @@ These are unrefereed working notes. The [original papers](../papers/) predate th
 
 ## Petersen
 
-**Try 24% and 25% in the first example.** Both networks have 31 nodes and 36 links. The difference in their probabilities of staying connected changes sign. In the [published edge order](../petersen/README.md), the two masks are 683 and 603. A set bit marks a path with three links. Every other path has two. Both layouts use the Petersen graph.
+**Break the cable between A and D.** With four computers, the loop still connects D through C and B. In the other layout, D loses its only connection. This illustrates why wiring matters.
+
+**Open the 31-computer comparison and try 24% and 25%.** Both networks have 31 nodes and 36 links. The difference in their probabilities of staying connected changes sign. In the [published edge order](../petersen/README.md), the two masks are 683 and 603. A set bit marks a path with three links. Every other path has two. Both layouts use the Petersen graph.
 
 For $k$ failed links, count the sets of failures that leave all nodes connected. For $k=0$ through $6$, the counts are
 
@@ -29,7 +31,7 @@ The [seven-task result](../extensions/pinwheel/seven.md) requires the three shor
 
 ## Deletion
 
-**Delete any bit from any of three messages.** At length four with a position sum at most eight, the messages 0000, 1100 and 1011 have disjoint outputs. The demo shows why they work. The [fourth-cutoff proof](../notes/cutoff-proof.md) gives the upper bound.
+**Delete any bit from any of three messages.** At length four with a position sum at most eight, the messages 0000, 1100 and 1011 have disjoint outputs. The demo shows why they work. Adding 1000 creates two ambiguous results. Both 0000 and 1000 can produce 000. Both 1100 and 1000 can produce 100. The [fourth-cutoff proof](../notes/cutoff-proof.md) gives the upper bound.
 
 Let $q(s)$ count partitions of $s$ into distinct positive parts. Building on [No](https://doi.org/10.3390/e21121202) and [Park](https://doi.org/10.5281/zenodo.24507371), the proposed maxima for limits $n+4,n+5,n+6,n+7$ are $q(n+t)$ minus 3, 5, 7 and 10 respectively, where $t$ is the added amount. The minimum lengths are 4, 4, 5 and 6. See the [first two limits](../extensions/deletion/), [sixth cutoff](../extensions/deletion/sixth.md) and [seventh cutoff](../extensions/deletion/seventh.md). The last two use a written induction and finite checks. The two seventh-cutoff implementations agree on all 1,347 states at the repeated step. The unrestricted problem remains open.
 

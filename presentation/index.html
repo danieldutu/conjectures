@@ -10,10 +10,22 @@ nav,.row,footer,.keys,.choices{display:flex;align-items:center;gap:8px;flex-wrap
 @media(max-width:600px){nav{grid-template-columns:repeat(2,1fr);gap:5px}nav button{font-size:13px;padding:6px 2px;min-height:44px}.note{width:100%}.keys{margin:0;width:100%;justify-content:space-between}.pair{gap:4px}.net .win{font-size:12px}.slots span{font-size:14px}.lab{padding:14px}.lab .choices button{font-size:13px}.lab .row strong{font-size:19px}.matrix{gap:3px}.sources{gap:10px}.pair .net{padding:6px 0}}
 @media print{nav,footer,.fit{display:none}section{break-after:page;grid-template-columns:1fr;gap:12px}.lab{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 :root:fullscreen{background:var(--paper);overflow:auto}@media(max-width:950px){main{width:calc(100% - 24px)}body.embedded main{width:100%}}
+section{grid-template-columns:1fr 1fr;grid-template-areas:'intro demo' 'research demo';gap:18px 42px;align-items:start}
+#panel{grid-area:intro}#demo{grid-area:demo;align-self:center}#research{grid-area:research}
+article{min-height:0}h1{font-size:clamp(30px,3.8vw,46px);margin:7px 0 12px}
+.lesson,.result{margin-top:16px}.lesson p{margin-top:4px}#research .lesson:first-child{margin:0}
+body .lead{color:var(--ink)}details{border-top:1px solid var(--line);margin-top:18px;padding:12px 0 0}
+summary{font-weight:600;cursor:pointer;color:var(--teal)}details p{margin:12px 0;font-size:15px}
+.lab h2{font:500 24px/1.18 Georgia,serif;margin:6px 0 10px}.lab .hint{color:var(--ice);margin:10px 0}
+.lab .choices{margin:10px 0}.lab .feedback{margin-top:12px}.lab b{color:var(--mint)}
+.lab .slots{max-width:380px;margin:12px auto}.lab .cell.used{color:#113337}
+#extra{grid-column:1/-1;margin:0}#extra p{max-width:78ch}.sources{margin:10px 0}
+@media(max-width:950px){section{grid-template-columns:1fr;grid-template-areas:'intro' 'demo' 'research';gap:18px}.lab{width:100%}article p{max-width:none}.pair svg{max-width:155px}}
+@media(max-width:480px){.pair{gap:4px}.lab{padding:14px}.lab .choices button{font-size:13px}.lab .net output{font-size:12px}}
 </style></head>
 <body><main id="deck">
 <nav aria-label="Choose a question"></nav>
-<section><article id="panel"></article><div id="demo" class="lab"></div></section>
+<section><article id="panel"></article><div id="demo" class="lab"></div><article id="research"></article><details id="extra"></details></section>
 <footer><span class="note">Research in progress · Awaiting independent review</span><div class="keys"><button class="fit" id="expand">Full screen</button><button id="back" aria-label="Previous question">← Back</button><span id="counter"></span><button class="primary" id="next">Next →</button></div></footer>
 </main>
 <script>
@@ -21,28 +33,52 @@ nav,.row,footer,.keys,.choices{display:flex;align-items:center;gap:8px;flex-wrap
 if(window.self!==window.top)document.body.classList.add('embedded');
 const by=id=>document.getElementById(id);
 const chapters=[
-['Networks','petersen','Which network stays connected most often?',
-'Every link has the same chance of breaking. Links break independently. If we keep the number of nodes and links fixed, is one layout always best?',
-'Brand and colleagues identified promising layouts for rare failures. For the two layouts shown, we counted the ways each number of failures can leave the network connected. That lets us compare them at any failure rate.',
-'We’re studying connected networks with at least 30 links, exactly five more links than nodes, and no loops or duplicate links. Our draft predicts a single winner in 13 of every 15 sizes and one switch in the other two.',
-[['Brand et al.','https://arxiv.org/abs/2603.01256'],['Romero','https://doi.org/10.1002/net.70022']]],
-['Scheduling','pinwheel','How long can a task wait?',
-'One task runs per time slot. Each of six tasks must repeat within its own deadline, forever. Can we shorten every deadline above 36 to 36 and still schedule the same sets of tasks?',
-'An earlier example needed a deadline of 36. We found repeating schedules for the cases that work. For the others, we showed that only finitely many slots could be left for the remaining tasks.',
-'Our proposed proof covers every six-task list. The exact limit is 36. For seven tasks, we get 72 when the three shortest deadlines are 3, 4 and 5.',
-[['Earlier example','https://github.com/MathIsEvenEasier/pinwheel-kernel-counterexample'],['Gąsieniec et al.','https://arxiv.org/abs/2111.01784']]],
-['Missing bits','deletion','Can we recover a message after one bit disappears?',
-'We receive a string of 0s and 1s. One bit is missing and we don’t know where. How many messages can we allow while still knowing exactly which one was sent?',
-'Number the bits from the left. Add the positions of the 1s and limit that sum. We group messages by the shorter strings they can produce. Two messages can’t share an output.',
-'Park found the maximum when the limit is the message length plus 3. Our proposed formulas cover plus 4 through plus 7, starting at lengths 4, 4, 5 and 6 respectively. The unrestricted problem is open.',
-[['No (2019)','https://doi.org/10.3390/e21121202'],['Park','https://doi.org/10.5281/zenodo.24507371']]],
-['Seven symbols','seven','How many messages can we tell apart?',
-'There are seven symbols, 0 to 6. Neighbors can be confused, including 6 and 0. If we send longer and longer strings, how fast can the number of safe messages grow?',
-'In 1979 Lovász solved the five-symbol case and set an upper bound for seven. We give more weight to similar messages and check how that weight builds up over 16 steps.',
-'Our test works for one and two symbols per message and for some longer codes. If it worked for every code, it would lower the upper bound from about 3.318 to below 3.313. That step is open.',
-[['Lovász (1979)','https://doi.org/10.1109/TIT.1979.1055985'],['Polak & Schrijver','https://arxiv.org/abs/1808.07438']]]
-];
-let page=0,rate=12,deadline=36,task='F',message='1011',lost=1,ten=true,pick='00';
+{
+ name:'Networks',slug:'petersen',title:'Which cables should we connect?',
+ use:'A network designer has 31 computers and 36 cables. Any cable can fail. The goal is to keep every computer able to reach every other one, even through several stops.',
+ claim:'We think the best wiring can depend on how often cables fail. For 31 computers and 36 cables, we predict two designs take turns being best, with just one change of winner.',
+ meaning:'A designer could use the failure rate to choose between two plans without checking every possible wiring diagram.',
+ how:'For each design we count how many ways one cable can fail while everyone stays connected, then two cables, then three, and so on. We give more weight to the failures that are more likely.',
+ found:'In the 31-computer example, layout A wins when each cable has a 24% chance of failure. At 25%, layout B wins. The gap is tiny. Proving that no third design beats both is the harder part. Our general argument is still a draft.',
+ status:'Verified comparison · Wider claim pending',
+ math:'Each link fails independently with probability p. If Cₖ counts the safe sets of k failures, the chance of staying connected is the sum of Cₖ pᵏ(1−p)⁽³⁶⁻ᵏ⁾ for k from 0 to 6. With seven failures, 29 cables cannot connect 31 computers. A survives 6,102 triples of failures and B survives 6,100. With six failures B leads by 655. That trade-off produces exactly one crossing.',
+ scope:'Brand and colleagues studied rare failures. Romero showed that a single best layout need not exist. Our draft concerns connected simple graphs with m links, m−5 nodes and m ≥ 30. It predicts evenly divided paths on the Petersen graph, with a switch only when m leaves remainder 6 or 9 on division by 15. The released small-size enumeration covers positive Petersen path lengths at 15–29 links.',
+ refs:[['Brand et al.','https://arxiv.org/abs/2603.01256'],['Romero','https://doi.org/10.1002/net.70022']]
+},{
+ name:'Scheduling',slug:'pinwheel',title:'Can six tasks all run on time?',
+ use:'A processor can check one sensor each second. Sensor A needs a check at least once every 3 seconds. The other five have their own time limits. The checks must continue forever.',
+ claim:'If any schedule works for six tasks, we think one also works when every wait longer than 36 seconds is limited to 36. For some lists, 35 is too short.',
+ meaning:'A scheduling program could replace even a million-second limit with 36 before deciding whether a schedule exists. Shorter limits stay exactly as they are.',
+ how:'We sorted the time limits. A schedule that works under strict limits also works if you allow more time. That lets one repeating schedule settle many cases. We checked the impossible cases separately.',
+ found:'An earlier example showed why 35 fails. Our proposed proof shows 36 always suffices for six tasks. Two programs checked the finite cases. This is a limit on waiting time, not how long a schedule takes to repeat.',
+ status:'Proposed proof · Computer-assisted',
+ math:'The model is called pinwheel scheduling. Task A must occur in every three consecutive slots, even across the end of a repeated sequence. We can shorten deadlines and rearrange tasks. The claim does not say that the original schedule still works unchanged.',
+ scope:'An earlier counterexample supplied the lower bound. Our six-task argument covers 658,008 sorted prefixes using 76 repeating schedules and 69 exclusions. For seven tasks we propose a sharp cap of 72 only when the three shortest deadlines are 3, 4 and 5.',
+ refs:[['Earlier example','https://github.com/MathIsEvenEasier/pinwheel-kernel-counterexample'],['Gąsieniec et al.','https://arxiv.org/abs/2111.01784']]
+},{
+ name:'Missing bits',slug:'deletion',title:'Which message was sent?',
+ use:'A device stores a message as zeros and ones, called bits. When it reads the message back, one bit is missing. It knows the allowed messages but has no record of where the bit disappeared.',
+ claim:'How many messages can we allow and still recover the original every time? For four bits, if the positions of the ones add up to at most 8, we say exactly three messages fit. We have a rule for longer messages too.',
+ meaning:'A designer of an error-correcting code could tell when the list is as large as possible. Adding even one more message would make some received strings ambiguous.',
+ how:'We write down everything each message could turn into after losing a digit. Messages that share a result cannot both be on the list. We construct a safe list, then rule out every larger list.',
+ found:'For four digits and a position sum of at most 8, three messages fit and four are impossible. Our proposed formulas extend an earlier result to four more limits. The problem without a position limit remains open.',
+ status:'Small example verified · General formulas proposed',
+ math:'Number positions from 1 on the left. For 1011 the sum is 1 + 3 + 4 = 8. For 1111 it is 10, so that message is excluded here. This restriction defines the research problem. It is not required by every storage system.',
+ scope:'Park studied length n with a sum at most n + 3. For n + 4, n + 5, n + 6 and n + 7, our proposed maxima are q(limit) minus 3, 5, 7 and 10 respectively, starting at lengths 4, 4, 5 and 6. Here q counts ways to add distinct positive integers to reach the limit, ignoring order. For 8 there are six ways, so we get 6 − 3 = 3. The last two formulas rely on finite checks and a written argument extending them to all larger lengths.',
+ refs:[['No (2019)','https://doi.org/10.3390/e21121202'],['Park','https://doi.org/10.5281/zenodo.24507371']]
+},{
+ name:'Seven symbols',slug:'seven',title:'How much can we send without a mistake?',
+ use:'A transmitter sends one of seven signals, numbered 0 to 6. The receiver can mix up neighbors, including 6 and 0. To guarantee a correct reading, we must choose signals it can tell apart.',
+ claim:'Longer messages let us send more information per signal. We think even the cleverest system must fall short of the limit calculated in 1979.',
+ meaning:'If we prove it, we could rule out some transmission rates forever, even with unlimited message length. The exact fastest rate would still be unknown.',
+ how:'We score each pair of messages by how similar they are. We then add up scores along chains of 16 steps between messages. If too many messages were packed together, this total would be too high. We predict it never exceeds our limit.',
+ found:'We proved the score limit for messages of length one and two and some longer families. The ten-message example is a known starting point. We have yet to improve the general bound.',
+ status:'Open · Special cases proved',
+ math:'One signal allows three safe choices, such as 0, 2 and 5. Choosing twice independently gives 3 × 3 = 9. Choosing whole pairs gives 10, a growth factor of √10 ≈ 3.162 per signal. For n signals we take the nth root of the largest safe list. The supremum over all lengths is the Shannon capacity.',
+ scope:'In 1979 Lovász solved the five-symbol case and bounded the seven-symbol growth factor by about 3.318. Our proposed 16-step score bound is 1570 raised to the power 16n for every starting message. A proof for every safe list would lower the ceiling to below 3.313. Over 1,000 signals the old ceiling would be about 4.66 times the new one. These are theoretical limits, not measured speeds.',
+ refs:[['Lovász (1979)','https://doi.org/10.1109/TIT.1979.1055985'],['Polak & Schrijver','https://arxiv.org/abs/1808.07438']]
+}];
+let page=0,rate=24,deadline=36,task='F',message='1011',lost=1,ten=false,pick='00';
 const nav=document.querySelector('nav');
 const controls=(options,value,name)=>'<div class="choices">'+options.map(v=>'<button data-'+name+'="'+v+'" aria-pressed="'+(v===value)+'">'+v+'</button>').join('')+'</div>';
 function network(mask){
@@ -58,8 +94,23 @@ function network(mask){
 }
 const coeff=[[1,36,603,6102,40207,169006,369645],[1,36,603,6100,40179,168894,370300]];
 const prob=(i,p)=>coeff[i].reduce((s,c,k)=>s+c*p**k*(1-p)**(36-k),0);
+let broken=false,large=false,ambiguous=false;
 function net(){
- by('demo').innerHTML='<div class="micro">31 nodes · 36 links each</div><div class="pair">'+[683,603].map((mask,i)=>'<div class="net" id="n'+i+'">'+network(mask)+'<span class="win" id="w'+i+'"></span><output id="r'+i+'"></output></div>').join('')+'</div><p class="sub">Chance of staying connected, shown above. Green paths have three links. Gray paths have two.</p><div class="row explain"><label for="p">Chance each link fails</label><strong id="pct"></strong></div><input id="p" type="range" min="5" max="40" value="'+rate+'"><div class="row sub"><span>5%</span><span>40%</span></div><p class="feedback" aria-live="polite" id="nettext"></p>';
+ if(!large){
+  function diagram(ring){
+   const pts=[[32,28],[148,28],[148,124],[32,124]];
+   const wires=ring?['01','12','23','30']:['01','12','20','30'];
+   const isolated=broken&&!ring;
+   return '<div><svg viewBox="0 0 180 152" role="img" aria-label="'+(ring?'Four computers in a loop':'Three computers in a loop, D has one cable')+'">'+wires.map(([u,v],i)=>{
+    const [x,y]=pts[u],[X,Y]=pts[v],cut=i===3&&broken;
+    return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+(cut?'#ffcd83':'#a1f2cf')+'" stroke-width="4" '+(cut?'stroke-dasharray="4 7"':'')+'/>'+(cut?'<circle cx="32" cy="76" r="13" fill="#102f3a"/><text x="32" y="83" text-anchor="middle" fill="#ffcd83" font-size="24">×</text>':'')
+   }).join('')+pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="16" fill="'+(isolated&&i===3?'#ffcd83':'#ecf8fb')+'"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" fill="#102f3a" font-size="17">'+('ABCD'[i])+'</text>').join('')+'</svg><b class="'+(isolated?'warn':'')+'">'+(isolated?'D is cut off':'All connected')+'</b></div>'
+  }
+  by('demo').innerHTML='<div class="micro">Try it · Four computers, four cables</div><h2>What if the cable from A to D breaks?</h2><p class="sub">Each circle is a computer. Each line is a cable. Press “Break A–D” and look for another route from D to A.</p><div class="pair">'+diagram(true)+diagram(false)+'</div>'+controls(['All cables work','Break A–D'],broken?'Break A–D':'All cables work','break')+'<p class="feedback" aria-live="polite">'+(broken?'On the left, D can still reach A through C and B. On the right, D lost its only cable. <b>The same number of cables can give different protection.</b>':'Both layouts work. Find D at the bottom left of each picture. How many cables leave D in each one?')+'</p><p class="hint">With 31 computers, even the better layout can change as failures become more common.</p><button data-size="big">Try the 31-computer comparison →</button>';
+  return
+ }
+
+ by('demo').innerHTML='<div class="micro">31 computers · 36 cables each</div><h2>Change the failure chance from 24% to 25%.</h2><p class="sub">The percentage under each drawing is the chance everyone stays connected. Higher is better.</p><div class="pair">'+[683,603].map((mask,i)=>'<div class="net" id="n'+i+'">'+network(mask)+'<span class="win" id="w'+i+'"></span><output id="r'+i+'"></output></div>').join('')+'</div><p class="sub">Dots are computers. Green paths use three cables and gray paths use two.</p><div class="row explain"><label for="p">Chance each cable fails</label><strong id="pct"></strong></div><input id="p" type="range" min="5" max="40" value="'+rate+'"><div class="row sub"><span>5%</span><span>40%</span></div><p class="feedback" aria-live="polite" id="nettext"></p><div class="choices"><button data-rate="24">24%</button><button data-rate="25">25%</button><button data-size="small">4 computers</button></div>';
  function update(){rate=+by('p').value;const p=rate/100,win=prob(0,p)>prob(1,p)?0:1;by('pct').textContent=rate+'%';
  for(let i=0;i<2;i++){by('n'+i).classList.toggle('best',i===win);by('w'+i).textContent='Layout '+('AB'[i])+(i===win?' · Leads':'');by('r'+i).textContent=(100*prob(i,p)).toFixed(7)+'%'}
  by('nettext').innerHTML='<b>Layout '+('AB'[win])+' wins.</b> Try 24% and 25%. The lead is small and changes sides between those two values.'}
@@ -67,11 +118,12 @@ function net(){
 }
 function schedule(){
  const word='ACBABCAFBACABDACBABCAEBACABCADBACABE',gaps=[...word].flatMap((a,i)=>a===task?[i]:[]),gap=Math.max(...gaps.map((v,i)=>(gaps[i+1]??gaps[0]+word.length)-v)),limit=[3,4,5,20,22,deadline]['ABCDEF'.indexOf(task)];
- by('demo').innerHTML='<div class="micro">One cycle · Read each row left to right</div><div class="slots" aria-label="36 slots, then repeat">'+[...word].map(a=>'<span class="'+(a===task?(gap>limit?'late':'on'):'')+'">'+a+'</span>').join('')+'</div><p class="sub">Choose a task to see its longest gap, including the return to the start.</p>'+controls([...'ABCDEF'],task,'task')+'<p>Task '+task+' &nbsp;·&nbsp; Longest gap <b>'+gap+'</b> &nbsp;·&nbsp; Deadline <b>'+limit+'</b></p><div class="explain">Deadline for F</div>'+controls([35,36,100],deadline,'deadline')+'<p class="feedback" aria-live="polite">'+(deadline<36?'<b class="warn">F is one slot late.</b> This cycle fails. A separate proof rules out every other schedule at 35.':deadline===36?'<b>All six tasks fit.</b> F occurs once every 36 slots. Lower its deadline to 35 to see what changes.':'<b>All six tasks fit.</b> F can wait 100 slots, but this schedule only needs 36.')+'</p>'
+ by('demo').innerHTML='<div class="micro">Try it · One letter per second</div><h2>Can sensor F wait one second less?</h2><p class="sub">Read across each row, then repeat from the top. F appears once in 36 seconds. Change its limit to 35.</p><div class="explain">Longest wait allowed for F, in seconds</div>'+controls([35,36,100],deadline,'deadline')+'<div class="slots" aria-label="36 slots, then repeat">'+[...word].map(a=>'<span class="'+(a===task?(gap>limit?'late':'on'):'')+'">'+a+'</span>').join('')+'</div><p class="sub">Choose a task to see its longest gap, including the return to the start.</p>'+controls([...'ABCDEF'],task,'task')+'<p>Task '+task+' &nbsp;·&nbsp; Wait <b>'+gap+'</b> &nbsp;·&nbsp; Limit <b>'+limit+'</b></p><p class="feedback" aria-live="polite">'+(deadline<36?'<b class="warn">F is one second late.</b> This cycle fails. A separate proof rules out every other schedule at 35.':deadline===36?'<b>All six tasks fit.</b> F occurs once every 36 seconds.':'<b>All six tasks fit.</b> F can wait 100 seconds, but this schedule only needs 36.')+'</p>'
 }
 function deletion(){
- const words=['0000','1100','1011'],cut=(s,i)=>s.slice(0,i)+s.slice(i+1),out=cut(message,lost),dec=words.filter(s=>[...s].some((_,i)=>cut(s,i)===out));
- by('demo').innerHTML='<div class="micro">4 bits · Position sum at most 8</div><p class="explain">Choose one of the three allowed messages.</p>'+controls(words,message,'message')+'<p class="sub">The 1s have a position sum of '+[...message].reduce((s,b,i)=>s+(i+1)*Number(b),0)+'. Select a bit to delete.</p><div class="bits">'+[...message].map((a,i)=>'<button class="bit" data-bit="'+i+'" aria-label="Delete bit '+(i+1)+'" aria-pressed="'+(i===lost)+'">'+a+'</button>').join('')+'</div><div class="row"><span>Received</span><div class="keys">'+[...out].map(a=>'<span class="out">'+a+'</span>').join('')+'</div></div><p class="feedback" aria-live="polite"><b>Only '+dec[0]+' can produce '+out+'.</b> Try all four deletions. The three messages never share a result.</p><p class="sub explain">What can go wrong? Adding 1000 would make 000 ambiguous. Both 0000 and 1000 can produce it. A separate proof rules out every set of four allowed messages.</p>'
+ const words=['0000','1100','1011'],cut=(s,i)=>s.slice(0,i)+s.slice(i+1),out=cut(message,lost),dec=(ambiguous?[...words,'1000']:words).filter(s=>[...s].some((_,i)=>cut(s,i)===out));
+ by('demo').innerHTML='<div class="micro">Try it · Recover a message</div><h2>What did the receiver see?</h2><p>Choose a message, then tap a digit to erase it.</p>'+controls(ambiguous?[...words,'1000']:words,message,'message')+'<p class="sub">We allow a total of 8 or less. Add the positions of the 1s, counting from the left. Here, '+([...message].flatMap((b,i)=>b==='1'?[i+1]:[]).join(' + ')||'no ones')+' = '+[...message].reduce((s,b,i)=>s+(i+1)*Number(b),0)+'. Select a bit to delete.</p><div class="bits">'+[...message].map((a,i)=>'<button class="bit" data-bit="'+i+'" aria-label="Delete bit '+(i+1)+'" aria-pressed="'+(i===lost)+'">'+a+'</button>').join('')+'</div><div class="row"><span>Received</span><div class="keys">'+[...out].map(a=>'<span class="out">'+a+'</span>').join('')+'</div></div><p class="feedback" aria-live="polite">'+(dec.length===1?'<b>Only '+dec[0]+' could have produced '+out+'.</b> The receiver can recover the original.':'<b class="warn">Two possible originals!</b> Both '+dec.join(' and ')+' can turn into '+out+'. The receiver has no way to choose.')+'</p><div class="choices"><button data-amb="toggle">'+(ambiguous?'Remove 1000 and try again':'Add 1000 and erase its first digit')+'</button></div><p class="sub">A longer list lets us send more messages, but a shared result makes perfect recovery impossible.</p>'
+
 }
 function symbols(){
  const words=ten?'00 02 14 20 22 34 41 46 53 65'.split(' '):'00 02 05 20 22 25 50 52 55'.split(' ');
@@ -80,21 +132,30 @@ function symbols(){
  for(let j=0;j<7;j++)grid+=tag(j);
  for(let i=0;i<7;i++){grid+=tag(i);for(let j=0;j<7;j++){const v=''+i+j,near=[0,1].every(k=>[0,1,6].includes(Math.abs(v[k]-pick[k])));
  grid+=words.includes(v)?'<button class="cell used '+(v===pick?'picked':'')+'" data-pick="'+v+'" aria-label="Show neighbors of '+v+'">'+(v===pick?'◎':'●')+'</button>':'<span class="cell '+(near?'conflict':'')+'">'+(near?'×':'')+'</span>'}}
- by('demo').innerHTML='<div class="micro">Two-symbol messages · 49 possible pairs</div>'+controls(['9 messages','10 messages'],ten?'10 messages':'9 messages','code')+'<p class="sub">Row = first symbol. Column = second. Select a dot.</p><div class="matrix">'+grid+'</div><p class="sub" aria-live="polite">Selected <b>'+pick+'</b>. Each × could be confused with it. None is another chosen pair.</p><p class="feedback"><b>'+(ten?'Ten messages fit.':'Three choices twice gives nine.')+'</b> '+(ten?'Choosing pairs together beats the nine we get by using three safe symbols twice.':'Switch to ten. Changing which pairs we use lets us add one more message.')+'</p>'
+ by('demo').innerHTML='<div class="micro">Try it · Two signals per message</div><h2>Can you fit more than nine?</h2><p>Use 0, 2 or 5 twice and you get nine pairs. Choose 10 messages to see a different selection.</p>'+controls(['9 messages','10 messages'],ten?'10 messages':'9 messages','code')+'<p class="sub">Each dot is an allowed message. Read its row first and its column second. Tap a dot.</p><div class="matrix">'+grid+'</div><p class="sub" aria-live="polite">Selected <b>'+pick+'</b>. Every × is unsafe because both signals could be mistaken for the selected pair. No other dot is in those spaces.</p><p class="feedback"><b>'+(ten?'Ten messages fit.':'Three choices twice gives nine.')+'</b> '+(ten?'Choosing pairs together beats the nine we get by using three safe symbols twice.':'Switch to ten. Changing which pairs we use lets us add one more message.')+'</p>'
 }
 const labs=[net,schedule,deletion,symbols];
 function show(n){
- page=(n+4)%4;const [name,slug,title,ask,how,found,refs]=chapters[page];
- nav.innerHTML=chapters.map((c,i)=>'<button data-page="'+i+'" aria-pressed="'+(page===i)+'"><span>0'+(i+1)+'</span>'+c[0]+'</button>').join('');
- by('panel').innerHTML='<div class="micro">Question 0'+(page+1)+' / 04</div><h1>'+title+'</h1><p class="lead">'+ask+'</p><div class="lesson"><div class="micro">Our approach</div><p>'+how+'</p></div><div class="lesson result"><div class="micro">'+(['Draft argument · Full write-up pending','Proposed proof · Computer checked cases','Proposed proof · Finite checks and induction','Open · Special cases only'][page])+'</div><p>'+found+'</p></div><div class="sources">'+[...refs,['Evidence ↗','https://github.com/danieldutu/conjectures/blob/main/presentation/README.md#'+slug],['Our earlier draft ↗','https://github.com/danieldutu/conjectures/blob/main/output/pdf/'+slug+'.pdf']].map(([label,url])=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+'</a>').join('')+'</div>';
+ page=(n+4)%4;
+ const {name,slug,title,use,claim,meaning,how,found,status,math,scope,refs}=chapters[page];
+ nav.innerHTML=chapters.map((c,i)=>'<button data-page="'+i+'" aria-pressed="'+(page===i)+'"><span>0'+(i+1)+'</span>'+c.name+'</button>').join('');
+ const block=(label,body,style='')=>'<div class="lesson '+style+'"><div class="micro">'+label+'</div><p>'+body+'</p></div>';
+ by('panel').innerHTML='<div class="micro">0'+(page+1)+' / 04 · '+['Network design','Real-time computing','Digital storage and transmission','Zero-error communication'][page]+'</div><h1>'+title+'</h1><p class="lead">'+use+'</p>'+block('The conjecture · What we think is true',claim)+block('Why it matters',meaning);
+ by('research').innerHTML=block('How we tackled it',how)+block('What we found',found,'result')+'<p class="micro" style="margin-top:10px">'+status+'</p>';
+ by('extra').open=false;
+ by('extra').innerHTML='<summary>How the math works · History and papers</summary><p>'+math+'</p><p>'+scope+'</p><div class="sources">'+[...refs,['Our evidence ↗','https://github.com/danieldutu/conjectures/blob/main/presentation/README.md#'+slug],['Earlier draft ↗','https://github.com/danieldutu/conjectures/blob/main/output/pdf/'+slug+'.pdf']].map(([label,url])=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+'</a>').join('')+'</div>';
  by('counter').textContent=(page+1)+' / 4';by('next').textContent=page===3?'Start again ↻':'Next →'; by('back').disabled=page===0;labs[page]();
 }
 by('deck').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.page!=null){show(+d.page);nav.children[page].focus({preventScroll:true});return}
  if(b.id==='next'||b.id==='back'){show(page+(b.id==='next'?1:-1));window.scrollTo(0,0);return}
  if(b.id==='expand'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{by('expand').textContent='Use browser full screen'});return}
+ if(d.break)broken=d.break==='Break A–D';
+ if(d.size)large=d.size==='big';
+ if(d.rate)rate=+d.rate;
+ if(d.amb){ambiguous=!ambiguous;message=ambiguous?'1000':'0000';lost=0}
  if(d.task)task=d.task;if(d.deadline){deadline=+d.deadline;task='F'}if(d.message)message=d.message;if(d.bit!=null)lost=+d.bit;if(d.code)ten=d.code==='10 messages';if(d.pick)pick=d.pick;
- labs[page]();const key=Object.keys(d)[0];if(key)by('demo').querySelector('[data-'+key+'="'+d[key]+'"]')?.focus({preventScroll:true})
+ labs[page]();if(d.size)by('demo').scrollIntoView({block:'nearest'});const key=Object.keys(d)[0];if(key)by('demo').querySelector('[data-'+key+'="'+d[key]+'"]')?.focus({preventScroll:true})
 };
 document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||(e.key==='ArrowLeft'&&page)){e.preventDefault();show(page+(e.key==='ArrowRight'?1:-1));window.scrollTo(0,0)}});
 if(!document.fullscreenEnabled)by('expand').style.display='none';
