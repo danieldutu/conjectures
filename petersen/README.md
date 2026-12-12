@@ -27,7 +27,11 @@ Counts through $k=2$ agree. In each exceptional row below, orbit $A$ maximizes $
 
 For example, when $r=6$ the difference $C_6(B,b)-C_6(A,b)$ in $t=b-1$ is $66+212t+241t^2+116t^3+20t^4$, strictly positive. For $r=5,7$ the corresponding $A$ wins every failure count from $b=2$ onward. [The fixed-base checker](../checks/fixed_base.py) verifies the comparisons by expanding all differences in $b-1$ or $b-2$.
 
-Thus in each losing case no placement maximizes reliability for every probability either. This uses the two endpoint comparisons. A mere failure of simultaneous coefficient dominance would be insufficient. The comparison is restricted to balanced Petersen subdivisions. It makes no claim about arbitrary graphs with the same numbers of vertices and edges.
+Thus in each losing case no placement maximizes reliability for every probability either. This uses the two endpoint comparisons. A mere failure of simultaneous coefficient dominance would be insufficient. The negative conclusion extends to **all subdivisions of this core** with the same total length. If the 15 positive path lengths are $\ell_i$ with sum $M$, then
+$$
+C_2=\binom{M}{2}-\sum_{i=1}^{15}\binom{\ell_i}{2}.
+$$
+Indeed, removing two links disconnects the network exactly when both lie on the same path. Moving one link from a longest path to a shortest path increases $C_2$ whenever their lengths differ by at least two. The counts at zero and one failure agree, so an unbalanced allocation already loses near zero. It cannot repair any of the four conflicts. The positive classification remains restricted to balanced subdivisions. Other graph cores are outside this comparison.
 
 ## How to reproduce the enumeration
 

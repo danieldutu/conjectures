@@ -51,3 +51,13 @@ For each survivor subtract every rival’s polynomial at each $k$. Nonnegative c
 **Independent check.** Rebuild the graph as a pentagon, spokes and pentagram. Enumerate all $2^{15}$ labelled placements without symmetry reduction, detecting disconnected deletions by contained cuts. Compare the polynomial multisets with orbit multiplicities. For selected small subdivisions enumerate actual edge deletions and check $C_6$ by a Laplacian cofactor.
 
 **Falsifier and fallback.** Fix one $r$. For every placement orbit give a rival, integer $b$ and $k$ witnessing a strict loss. A crossing between two placements alone leaves other candidates open. Use the same polynomial bounds to classify the integer ranges admitting a common maximizer over $k$ and the eventual winners for each $k$.
+
+## After the first experiments
+
+The statements above preserve the initial questions. The first round produced [a proposed scheduling classification](notes/pinwheel-proof.md), [a proposed fourth-cutoff proof](notes/cutoff-proof.md) and [a negative answer with a fixed-length classification](petersen/). These are the most useful next checks for a reader.
+
+1. **Scheduling.** Can the two-state reduction be extended to other prefixes? A first test is to determine which three-task prefixes have exactly two recurrent age vectors immediately after a free slot.
+2. **Coding.** Which other maximum codes exist at the fourth cutoff? Start by classifying the deletion groups that can be absent at equality. Even after normalizing the zero word, the proof leaves a choice of one more missing group.
+3. **Reliability.** For six or nine longer paths, at what failure probabilities does the optimal orbit change as a function of $b$? The two endpoint winners alone do not rule out a third placement winning in the middle.
+
+These are directions for investigation. Each needs its own literature screen before any claim of novelty.
