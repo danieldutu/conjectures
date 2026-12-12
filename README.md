@@ -2,9 +2,9 @@
 
 [Working papers](papers/) · [Initial questions](RESEARCH.md) · [60 follow-up investigations](plans/) · [Why these questions?](notes/significance.md) · [Prior work](notes/prior-art.md) · [How to review](CONTRIBUTING.md) · [Citation](CITATION.cff)
 
-# Three conjectures in discrete mathematics
+# Four conjectures in discrete mathematics
 
-Two proposed proofs and one counterexample. These are **unrefereed research notes**. The computations use only Python’s standard library. The arguments have no formal verification, and the [literature screen](notes/prior-art.md) leaves priority open.
+Two proposed proofs, one counterexample and an [open question about the seven-cycle](seven/). These are **unrefereed research notes**. The computations use only Python’s standard library. The arguments have no formal verification, and the [literature screen](notes/prior-art.md) leaves priority open.
 
 ## 01 · Can six recurring tasks live with a 36-slot limit?
 
@@ -41,6 +41,18 @@ Replace the 15 edges of a Petersen graph with paths. Each path gets $b$ links, a
 *Figure 3.* With seven longer paths and $b=1$, the best layout for four failures loses by a single spanning tree at six failures.
 
 [Paper (PDF)](output/pdf/petersen.pdf) · [Read the classification](petersen/) · [Compare prior candidates](notes/petersen-prior.md) · [Check all labelled placements](checks/petersen.py)
+
+## 04 · How many messages can a seven-position dial carry?
+
+The receiver can confuse neighboring settings, including 6 and 0. For every pair of messages there must be at least one position where they are two or more clicks apart. The maximum growth rate of such a code is the Shannon capacity of the seven-cycle.
+
+**Open.** We propose a bound on sixteen weighted steps between messages. A proof for all lengths would lower [the upper bound from 1979](https://doi.org/10.1109/TIT.1979.1055985) from about 3.317667 to below 3.313. We have an argument for a restricted family in every dimension and exact checks in dimensions one and two.
+
+![Two-coordinate seven-cycle code with ten marked pairs](figures/seven.svg)
+
+*Figure 4.* Each dot is a two-symbol message. Opposite sides wrap around. These ten words give a higher score than any product of two one-symbol codes. They still satisfy the proposed bound.
+
+[Paper (PDF)](output/pdf/seven.pdf) · [Read the conjecture and partial result](seven/) · [Check the finite cases](seven/check.py)
 
 ## Reproduce the results
 

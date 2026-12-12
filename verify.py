@@ -50,6 +50,8 @@ def main():
     run("petersen/test_petersen.py")
     run("checks/petersen.py")
     run("checks/fixed_base.py")
+    print("04   Seven-cycle walk inequality")
+    run("seven/check.py")
     if args.full:
         scratch = Path(tempfile.mkdtemp(prefix="conjectures-"))
         print("Recomputing tables in", scratch, flush=True)

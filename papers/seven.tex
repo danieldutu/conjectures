@@ -1,0 +1,64 @@
+\input{format.tex}
+\begin{document}
+\head{04\quad ZERO-ERROR INFORMATION THEORY}
+\titleblock{Sixteen weighted steps on the seven-cycle}
+\textbf{Open conjecture.} A receiver may confuse each position of a seven-position dial with its two neighbors. We propose a walk inequality for sets of distinguishable messages. If true in every dimension it would lower the Lov\'asz upper bound on the Shannon capacity of the seven-cycle from about $3.317667$ to below $3.313$. We prove the implication, give finite tests, and establish the inequality for a restricted family in unbounded dimension. The general upper bound remains open.
+
+\heading{1\quad The proposed inequality}
+A code $A$ consists of words in $\{0,\ldots,6\}^n$. Any two distinct words must have cyclic distance at least two in some coordinate. Let $\alpha_n$ be the maximum size and $\Theta(C_7)=\sup_{n\ge1}\alpha_n^{1/n}$. Put $d(a,b)=\min(|a-b|,7-|a-b|)$. For $x,y\in A$ set
+\[
+ W_{xy}=\prod_{i=1}^n b(d(x_i,y_i)),\qquad
+ (b(0),b(1),b(2),b(3))=(1000,802,357,0).
+\]
+Start with the all-ones vector $e$ and multiply it by $W$ sixteen times. Each entry counts weighted walks from one word, including loops and repeated vertices.
+
+\textbf{Conjecture 4.} For all $n\ge1$, nonempty codes $A$ and $x\in A$,
+\[
+ \red{(W^{16}e)_x\ \le\ 1570^{16n}.}
+\]
+The constants are part of the conjecture. In one dimension the code $\{0,2,5\}$ has a one-step sum of $1714$ at zero. The analogous estimate fails for each of the first four lengths. We chose the longer walk after small tests, leaving room below the spectral comparison on page two.
+
+\heading{2\quad Consequence for zero-error communication}
+Let $c=\cos(\pi/7)$ and $h=c/(1+c)$. The matrix $S_{ij}=(c+\cos(2\pi(i-j)/7))/(1+c)$ is $hJ$ plus a circle Gram matrix, where $J$ is all ones. Thus $S\succeq hJ$ in positive semidefinite order. For $B_{ij}=b(d(i,j))$ we have $0\le1000 S\le B\le1001 S$ entrywise. The rounding follows from $0.900968<c<0.900969$ by the cubic $8c^3-4c^2-4c+1=0$ and the double-angle formula.
+
+Tensor both comparisons $n$ times, restrict to $A$ and test on $e$. The largest eigenvalue of $W^{16}$ is bounded by the maximum row sum. Under Conjecture 4 this gives
+\[
+ (1000h)^n |A|\le e^T We/|A|
+ \le\lambda_{\max}(W)\le\|W^{16}\|_\infty^{1/16}\le1570^n.
+\]
+Taking $n$th roots yields $\Theta(C_7)\le1.570/h<3.313$. This would improve the 1979 bound $7h$. A finite set of dimensions alone cannot establish this result.
+\finish{1 / 2}
+\newpage
+\head{04\quad SEVEN-CYCLE}
+\heading{3\quad An infinite family with variable suffixes}
+\textbf{Proposition.} Split words into prefixes of length $m$ and suffixes of length $t$, with $3t\le m$. Let $P$ be the set of distinct prefixes. If $\|W_P^{16}\|_\infty\le1547^{16m}$, then the code satisfies Conjecture 4. Suffixes may depend arbitrarily on the prefix, subject to the code condition.
+
+\textit{Proof.} For every $p\in P$ the corresponding suffixes $F_p$ form a code. Let $K$ take values $(1,1/(2c),0,0)$ by distance. Its Fourier eigenvalues are $1+\cos(2\pi j/7)/c\ge0$. The tensor power $K^{\otimes t}$ restricts to the identity on any suffix code. Its constant mode gives $|F_p|\le(7h)^t$. Also $S\preceq 7h^2K$ by comparing their eigenvalues at $0,\pm1$, the only nonzero modes of $S$. At zero the scaled eigenvalues agree, and at $\pm1$ the eigenvalue $7/(2(1+c))$ of $S$ is smaller.
+
+For any two fibers $F,G$, the rectangular block $S^{\otimes t}[F,G]$ therefore has Euclidean operator norm at most $(7h^2)^t$ by Cauchy--Schwarz on the Gram factors of the two diagonal blocks. Taking entrywise absolute values of test vectors gives $\|B^{\otimes t}[F,G]\|_2\le(1001\cdot7h^2)^t<1575^t$ for $t>0$.
+
+For a fixed prefix walk and starting suffix the suffix sum is an entry of sixteen such blocks multiplied into the final all-ones vector. Its magnitude is at most $1575^{16t}(83/25)^{t/2}$ since $7h<83/25$. Sum over prefix walks with their prefix weights. This gives
+\[
+1547^{16m}1575^{16t}(83/25)^{t/2}\le1570^{16(m+t)}
+\]
+by $83\cdot1547^{96}1575^{32}<25\cdot1570^{128}$. This includes $t=0$ directly.
+
+\heading{4\quad What passes the prefix test?}
+We checked the $1547$ threshold by integer recurrences. Translation puts one word at zero, and enlargement only adds walks. This makes the first two rows exhaustive. The last column gives the largest observed row sum raised to $1/(16n)$.
+\begin{center}
+\begin{tabular}{r l r}
+$n$ & Codes tested & Score\\ \hline
+1 & All 3 maximal codes through zero & 1522.68\\
+2 & All 15,113 maximal codes through zero & 1531.84\\
+3 & 1,000 distinct samples including a product seed & 1528.78\\
+5 & Polak--Schrijver's 367-word code & 1546.81
+\end{tabular}
+\end{center}
+Products multiply the row maxima. Any subset of a product of the checked codes qualifies as a prefix set. The obstruction is to control codes without such a projection.
+
+\refentry{https://doi.org/10.1109/TIT.1979.1055985}{L. Lov\'asz, On the Shannon capacity of a graph (1979).}
+\refentry{https://arxiv.org/abs/1808.07438}{S. Polak and A. Schrijver, New lower bound on the Shannon capacity of $C_7$ from circular graphs.}
+\refentry{https://github.com/danieldutu/conjectures/tree/main/seven}{Proof details, data attribution, exact verifier and limitations.}
+{\small\itshape Prepared with GPT-6.3 Astra. No peer review, formal verification or priority claim.}
+\finish{2 / 2}
+\end{document}
