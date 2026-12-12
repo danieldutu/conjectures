@@ -28,7 +28,9 @@ def main():
     args = parser.parse_args()
     if not __debug__ or sys.version_info < (3, 9):
         raise SystemExit("Use Python 3.9+ with assertions enabled.")
-    for note in [*ROOT.glob("*.md"), *ROOT.glob("[a-z]*/*.md")]:
+    notes = [*ROOT.glob("*.md"), *ROOT.glob("[a-z]*/*.md")]
+    notes.extend(ROOT.glob("extensions/pinwheel/*.md"))
+    for note in notes:
         if note.name == "AGENTS.md":
             continue
         for href in re.findall(r"\]\(([^)]+)\)", note.read_text()):
@@ -42,6 +44,8 @@ def main():
     run("checks/frontier.py")
     run("pinwheel/test_pinwheel.py")
     run("pinwheel/verify.py", *(["--full"] if args.full else []))
+    run("extensions/pinwheel/verify.py")
+    run("extensions/pinwheel/weighted.py")
     print("02   Single-deletion codes")
     run("checks/cutoff.py")
     run("deletion/test_deletion_search.py")

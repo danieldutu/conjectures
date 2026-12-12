@@ -16,7 +16,7 @@ One task runs per slot. The first three tasks must recur within 3, 4 and 5 slots
 
 *Figure 1.* Read columns from left to right and repeat. Each row gives the task and its largest gap. The middle triple is the [known sharp example](https://github.com/MathIsEvenEasier/pinwheel-kernel-counterexample). Our proposed classification lets all three deadlines vary.
 
-[Paper (PDF)](output/pdf/pinwheel.pdf) · [Read the argument](notes/pinwheel-proof.md) · [Check the frontier](checks/frontier.py) · [Inspect the search](pinwheel/)
+[Paper (PDF)](output/pdf/pinwheel.pdf) · [Read the argument](notes/pinwheel-proof.md) · [Check the frontier](checks/frontier.py) · [Inspect the search](pinwheel/) · [Four two-state prefixes](extensions/pinwheel/)
 
 ## 02 · Can one more word survive a deletion?
 

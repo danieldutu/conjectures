@@ -8,4 +8,8 @@ These are the work plans for the second round. The [first-round papers](../paper
 | [Deletion coding](deletion.md) | Which codes attain the fourth-cutoff bound, and what happens at the next cutoff? | 20 |
 | [Network reliability](petersen.md) | Do the endpoint obstructions persist when the graph core can change? | 20 |
 
+## Results under review
+
+The [scheduling follow-up](../extensions/pinwheel/) proposes a classification of all three-task prefixes with exactly two recurrent states after a free slot. It includes [minimum cycle lengths and counts](../extensions/pinwheel/cycles.md) and a [conditional two-cost result](../extensions/pinwheel/weighted.md). The latter has a regime whose realization by a scheduling instance remains open.
+
 The plans separate attempts to break the arguments from searches for extensions. Computational claims need a reproducible procedure with explicit ranges. A versioned prior result takes precedence over a rediscovery. See [the review guide](../CONTRIBUTING.md) to report either kind of correction.
