@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="396" viewBox="0 0 1280 396" role="img" aria-labelledby="title description">
+  <title id="title">Conjectures · A notebook in discrete mathematics</title>
+  <desc id="description">A Petersen graph with a new vertex on each of its five spokes, illustrating a balanced subdivision with base length one and five longer paths.</desc>
+  <defs>
+    <style>
+      .mono { font-family: 'SF Mono', 'DejaVu Sans Mono', monospace; font-size: 15px; letter-spacing: 2.5px }
+      .serif { font-family: 'Baskerville', 'Times New Roman', serif }
+    </style>
+    <g id="arm">
+      <path d="M0 -139L132.197 -42.953 M0 -70L41.145 56.631" fill="none" stroke="#1b2c33" stroke-width="2.8"/>
+      <path d="M0 -139V-70" stroke="#cf4628" stroke-width="3.6"/>
+    </g>
+    <g id="points">
+      <circle cy="-139" r="6.5" fill="#192c33"/>
+      <circle cy="-70" r="6.5" fill="#192c33"/>
+      <circle cy="-104.5" r="5.6" fill="#faf7ec" stroke="#cf4628" stroke-width="3"/>
+    </g>
+    <g id="tick" stroke="#92938a" stroke-width="1.1">
+      <path d="M0 -159v9 M0 -158v4" />
+      <path d="M0 -159v4" transform="rotate(6)"/>
+      <path d="M0 -159v4" transform="rotate(12)"/>
+      <path d="M0 -159v4" transform="rotate(18)"/>
+      <path d="M0 -159v4" transform="rotate(24)"/>
+    </g>
+    <g id="quarter"><use xlink:href="#tick"/><use xlink:href="#tick" transform="rotate(30)"/><use xlink:href="#tick" transform="rotate(60)"/></g>
+  </defs>
+  <rect width="1280" height="396" fill="#faf7ec"/>
+  <path d="M49 85H784 M49 314H784" stroke="#bdbbad"/>
+  <g class="mono" fill="#1b2c33">
+    <text x="50" y="61" fill="#b13c23">DANIELDUTU</text>
+    <text x="783" y="61" text-anchor="end">RESEARCH NOTES &#x2002;/&#x2002; 01</text>
+    <text x="50" y="353">SCHEDULING</text>
+    <text x="278" y="353">CODING THEORY</text>
+    <text x="545" y="353">NETWORK RELIABILITY</text>
+  </g>
+  <g class="serif" fill="#192c33">
+    <text x="43" y="216" font-size="136" letter-spacing="-5">Conjectures</text>
+    <text x="51" y="273" font-style="italic" font-size="33">A notebook in discrete mathematics</text>
+  </g>
+  <g transform="translate(1031 193)">
+    <use xlink:href="#quarter"/><use xlink:href="#quarter" transform="rotate(90)"/><use xlink:href="#quarter" transform="rotate(180)"/><use xlink:href="#quarter" transform="rotate(270)"/>
+    <g stroke="#c1bbaa" fill="none" stroke-dasharray="3 4">
+      <circle r="139"/><circle r="70"/><circle r="104.5"/>
+    </g>
+    <use xlink:href="#arm"/><use xlink:href="#arm" transform="rotate(72)"/><use xlink:href="#arm" transform="rotate(144)"/><use xlink:href="#arm" transform="rotate(216)"/><use xlink:href="#arm" transform="rotate(288)"/>
+    <use xlink:href="#points"/><use xlink:href="#points" transform="rotate(72)"/><use xlink:href="#points" transform="rotate(144)"/><use xlink:href="#points" transform="rotate(216)"/><use xlink:href="#points" transform="rotate(288)"/>
+  </g>
+  <text class="serif" font-style="italic" font-size="21" fill="#b13c23" x="1195" y="349">Fig. 3</text>
+</svg>

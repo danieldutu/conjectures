@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite the commit you used and the original papers behind the relevant question."
+title: "Conjectures — A notebook in discrete mathematics"
+type: software
+authors:
+  - name: "danieldutu"
+    website: "https://github.com/danieldutu"
+repository-code: "https://github.com/danieldutu/conjectures"
+keywords:
+  - pinwheel scheduling
+  - deletion-correcting codes
+  - network reliability
