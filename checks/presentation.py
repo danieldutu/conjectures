@@ -1,7 +1,7 @@
 """Recompute the four interactive examples using the data embedded in the slides."""
 from fractions import Fraction
 from itertools import combinations, product
-from math import prod
+from math import comb, prod
 from pathlib import Path
 import json
 import re
@@ -22,21 +22,11 @@ vertices = ["".join(v) for v in combinations("01234", 2)]
 edges = [(a, b) for a, b in combinations(vertices, 2) if set(a).isdisjoint(b)]
 masks = json.loads(read(r'class="pair">.\+(\[[\d,]+\])\.map'))
 assert masks == [683, 603]
-# Break A–D in both four-computer drawings. D reaches every vertex only in the loop.
-small = re.findall(r"'([0-3]{2})'", read(r"const wires=ring\?(.+?);"))
-assert len(small) == 8
-for start in (0, 4):
-    wires = small[start:start+4]
-    assert wires[3] == '30'
-    for broken in (False, True):
-        seen = {'3'}
-        for _ in range(3):
-            for pair in wires[:3 if broken else 4]:
-                if seen.intersection(pair):
-                    seen.update(pair)
-        assert len(seen) == (1 if start and broken else 4)
 counts = json.loads(read(r"const coeff=(\[.*\]);"))
 assert len(counts) == 2
+assert comb(36, 3) == 7140
+assert counts[0][3] - counts[1][3] == 2
+assert counts[1][6] - counts[0][6] == 655
 for mask, expected in zip(masks, counts):
     lengths = [2 + ((mask >> i) & 1) for i in range(len(edges))]
     assert sum(lengths) == 36
@@ -83,6 +73,8 @@ assert not any(compatible(c) for c in combinations(eligible, 4))
 
 assert {v: [w for w in shown if v in outputs(w)] for v in outputs("1000")} == {
     "000": ["0000"], "100": ["1100"]}
+for choice in ("11", "12", "66", "02"):
+    assert any(2 <= int(d) <= 5 for d in choice) == (choice in ("12", "02"))
 examples = re.findall(r"'([0-6]{2}(?: [0-6]{2}){8,9})'", html)
 assert sorted(len(x.split()) for x in examples) == [9, 10]
 for example in examples:

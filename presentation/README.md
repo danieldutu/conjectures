@@ -1,14 +1,14 @@
 # Four questions in discrete mathematics
 
-[Download the presentation](https://raw.githubusercontent.com/danieldutu/conjectures/main/presentation/index.html) by saving the link as `four-questions.html`. Open the file in a browser. The four examples run offline. Use the tabs or the left and right arrow keys. The paper links require a connection.
+[Download the presentation](https://raw.githubusercontent.com/danieldutu/conjectures/main/presentation/index.html) by saving the link as `four-questions.html`. Open the file in a browser. The four examples run offline. Choose a topic. Start with the example, then read the question and our work. Use the buttons or the left and right arrow keys to advance one step at a time. The paper links require a connection.
 
 These are unrefereed working notes. The [original papers](../papers/) predate the extensions below. The calculations and the review were internal. We have not checked priority for these extensions. We welcome corrections and independent reproductions.
 
 ## Petersen
 
-**Break the cable between A and D.** With four computers, the loop still connects D through C and B. In the other layout, D loses its only connection. This illustrates why wiring matters.
+**Compare three failures with six.** Layout A stays connected in two more cases with three broken links. Layout B stays connected in 655 more cases with six broken links.
 
-**Open the 31-computer comparison and try 24% and 25%.** Both networks have 31 nodes and 36 links. The difference in their probabilities of staying connected changes sign. In the [published edge order](../petersen/README.md), the two masks are 683 and 603. A set bit marks a path with three links. Every other path has two. Both layouts use the Petersen graph.
+**Try failure probabilities of 24% and 25%.** Both networks have 31 points and 36 links. The difference in their probabilities of staying connected changes sign. In the [published edge order](../petersen/README.md), the two masks are 683 and 603. A set bit marks a path with three links. Every other path has two. Both layouts use the Petersen graph.
 
 For $k$ failed links, count the sets of failures that leave all nodes connected. For $k=0$ through $6$, the counts are
 
@@ -37,7 +37,7 @@ Let $q(s)$ count partitions of $s$ into distinct positive parts. Building on [No
 
 ## Seven
 
-**Switch between nine and ten messages.** A single use permits three choices. Two uses together allow ten messages. Select any chosen pair to see the eight other pairs that could be confused with it. The wraparound at 0 and 6 matters.
+**Switch between nine and ten messages.** A single use permits three choices. Two uses together allow ten messages. Select a message to see which digit distinguishes it from the others. The wraparound at 0 and 6 matters.
 
 Our [weighted-walk conjecture](../seven/) is open. The [conditional-block argument](../extensions/seven/) proves it for a larger restricted class. Testing known codes leaves a gap to the proposed threshold. We have no improvement to [Lovász’s upper bound](https://doi.org/10.1109/TIT.1979.1055985).
 
