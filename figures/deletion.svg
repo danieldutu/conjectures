@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" viewBox="0 0 1000 280" role="img" aria-labelledby="title description">
+  <title id="title">The complete deletion sets at length four</title>
+  <desc id="description">0000 produces only 000. 1100 produces 100 and 110. 1011 produces 011, 111 and 101. No output has two parents among these three codewords.</desc>
+  <style>
+    text{font-family:'SF Mono','DejaVu Sans Mono',monospace;text-anchor:middle;fill:#192c33;font-size:26px}
+    .head{font-size:14px;letter-spacing:2px;fill:#a83c25}
+    .source{font-size:32px}
+    .small{font-size:15px;fill:#655e54}
+  </style>
+  <rect width="1000" height="280" fill="#faf7ec"/>
+  <path d="M253 28V254M577 28V254" stroke="#cbc7b9"/>
+  <g stroke="#ce4b2d" fill="none" stroke-width="2">
+    <path d="M130 112V183 M414 112L350 183 M414 112L478 183 M787 112L673 183 M787 112V183 M787 112L901 183"/>
+  </g>
+  <text class="head" x="130" y="46">ZERO WORD</text>
+  <text class="head" x="414" y="46">EXTRA PAIR</text>
+  <text class="head" x="787" y="46">TOP LAYER</text>
+  <text class="source" x="130" y="94">0000</text>
+  <text class="source" x="414" y="94">1100</text>
+  <text class="source" x="787" y="94">1011</text>
+  <text x="130" y="217">000</text>
+  <text x="350" y="217">100</text><text x="478" y="217">110</text>
+  <text x="673" y="217">011</text><text x="787" y="217">111</text><text x="901" y="217">101</text>
+  <text class="small" x="130" y="248">sum 0</text>
+  <text class="small" x="350" y="248">sum 1</text><text class="small" x="478" y="248">sum 3</text>
+  <text class="small" x="673" y="248">sum 5</text><text class="small" x="787" y="248">sum 6</text><text class="small" x="901" y="248">sum 4</text>
+</svg>

@@ -16,9 +16,9 @@ We screened those four documents and the file names on the [research branch snap
 
 [The density threshold](https://arxiv.org/abs/2606.27104) addresses a sufficient condition for feasibility. [The six-task counterexample](https://github.com/MathIsEvenEasier/pinwheel-kernel-counterexample) rules out a different proposal, a universal cap of 32 for six tasks. Its authors establish the exact threshold 36 for a **fixed** five-task prefix. Those two questions are poor targets for a new search.
 
-We keep only the first three periods fixed and vary **all three** remaining periods. Is clipping at 36 always safe on this entire slice? An affirmative result would justify a finite preprocessing rule here. A single failure would raise the necessary universal six-task cap. Neither direction alone gives a general scheduling algorithm.
+[Gąsieniec, Smith and Wild](https://arxiv.org/abs/2111.01784) compute the full minimal feasible sets through five tasks and density-restricted sets beyond that. We keep only the first three periods fixed and vary **all three** remaining periods. Is clipping at 36 always safe on this entire slice? An affirmative result would justify a finite preprocessing rule here. A single failure would raise the necessary universal six-task cap. Neither direction alone gives a general scheduling algorithm.
 
-Search terms included “pinwheel kernel conjecture”, “six-task”, “36”, “3,4,5”, “universal cap” and “Pareto surface”. We also checked Zenodo records under “pinwheel scheduling”. Real-valued periods and finite-horizon variants have different feasibility rules.
+Search terms included “pinwheel kernel conjecture”, “six-task”, “36”, “3,4,5”, “universal cap” and “Pareto surface”. We also checked Zenodo records under “pinwheel scheduling”. Exact searches for the two outer triples of our proposed frontier, prefixed with 3, 4, 5, returned no matches. Real-valued periods and finite-horizon variants have different feasibility rules.
 
 ## 02 · How many messages survive a deletion?
 
@@ -31,6 +31,8 @@ We searched “position sum”, “cutoff”, “single-deletion”, “n+4”, 
 ## 03 · Which links should be longer?
 
 [Romero and Safe's study of least corank](https://doi.org/10.1016/j.dam.2025.10.028) and [Brand, Cohen, Haber and Barzel](https://arxiv.org/abs/2603.01256) motivate the distinction between optimizing near zero failure probability and across the full interval. The Petersen graph itself already has a [reliability literature](https://pmu.uy/pmu17/pmu17-0231.pdf).
+
+Section 5.5 of the Brand et al. preprint links a [database of marked configurations](https://github.com/RotemBrand/cubics_db/tree/b6143fb69b74a2a5e5e2bfeb0970ea7be2cd0f54). It gives candidates using asymptotic cut coefficients and a separation criterion. We take no credit for identifying those placements.
 
 Fix the Petersen core, use two consecutive path lengths and ask for one placement for each remainder that wins **separately for every failure count and every base length**. This criterion implies a uniform probability comparison within that family. A failure of the criterion need not reverse a probability comparison. Real networks can have correlated failures or heterogeneous link reliabilities outside this model.
 
