@@ -1,6 +1,6 @@
 ![Conjectures — A notebook in discrete mathematics](figures/cover.svg)
 
-[Working papers](papers/) · [Research plans](RESEARCH.md) · [Prior work](notes/prior-art.md) · [How to review](CONTRIBUTING.md) · [Citation](CITATION.cff)
+[Working papers](papers/) · [Initial questions](RESEARCH.md) · [60 follow-up investigations](plans/) · [Prior work](notes/prior-art.md) · [How to review](CONTRIBUTING.md) · [Citation](CITATION.cff)
 
 # Three conjectures in discrete mathematics
 

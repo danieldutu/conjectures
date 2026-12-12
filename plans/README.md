@@ -1,0 +1,11 @@
+# The next 60 investigations
+
+These are the work plans for the second round. The [first-round papers](../papers/) give the statements under review. Entries in a plan describe work to be checked. Inclusion here does not give a result any verification status.
+
+| Area | Main question | Assignments |
+|---|---|---:|
+| [Pinwheel scheduling](pinwheel.md) | Which deadline triples allow exactly two recurrent states after a free slot? | 20 |
+| [Deletion coding](deletion.md) | Which codes attain the fourth-cutoff bound, and what happens at the next cutoff? | 20 |
+| [Network reliability](petersen.md) | Do the endpoint obstructions persist when the graph core can change? | 20 |
+
+The plans separate attempts to break the arguments from searches for extensions. Computational claims need a reproducible procedure with explicit ranges. A versioned prior result takes precedence over a rediscovery. See [the review guide](../CONTRIBUTING.md) to report either kind of correction.
