@@ -4,6 +4,21 @@
 
 # Four conjectures in discrete mathematics
 
+## Follow-up working papers · December 2026
+
+These unrefereed drafts include code and finite certificates. AI systems proposed arguments, drafted proofs and text, wrote code and assisted with verification. No external peer review or priority determination is claimed.
+
+| Paper | Scope | Reproduction |
+|---|---|---|
+| [Seven pinwheel tasks](output/pdf/cap81.pdf) | Sharp uniform cap 81 and the sole exception family for each cap from 72 through 80 | [Schedules and exclusions](extensions/pinwheel/cap81/) |
+| [Eighth deletion cutoff](output/pdf/eighth.pdf) | Maximum size for the position-sum restriction at length $n\ge7$ | [Finite scans and invariant](extensions/deletion/eighth/) |
+| [Spanning trees](output/pdf/classification.pdf) | Proposed uniqueness for $m=n+5\ge15$ and a conditional reliability classification from 30 links | [Reduction and comparisons](extensions/petersen/classification/) |
+| [Weighted seven-cycle walks](output/pdf/three.pdf) | A bound for length three only. The capacity question remains open. | [Fourier bounds and enumeration](extensions/seven/three/) |
+
+[Reuse terms](FOLLOWUP-LICENSE.md) for the four follow-ups are CC BY 4.0 for text and data and MIT for code.
+
+## Initial results
+
 Two proposed proofs, one counterexample and an [open question about the seven-cycle](seven/). These are **unrefereed research notes**. The computations use only Python’s standard library. The arguments have no formal verification, and the [literature screen](notes/prior-art.md) leaves priority open.
 
 **[Download the interactive presentation](https://raw.githubusercontent.com/danieldutu/conjectures/main/presentation/index.html)** · [How to open it and check each example](presentation/)

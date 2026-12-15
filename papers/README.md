@@ -1,5 +1,20 @@
 # Working papers
 
+## Follow-up working papers · December 2026
+
+These unrefereed drafts include code and finite certificates. AI systems proposed arguments, drafted proofs and text, wrote code and assisted with verification. No external peer review or priority determination is claimed.
+
+| Paper | Scope | Reproduction |
+|---|---|---|
+| [Seven pinwheel tasks](../output/pdf/cap81.pdf) | Sharp uniform cap 81 and the sole exception family for each cap from 72 through 80 | [Schedules and exclusions](../extensions/pinwheel/cap81/) |
+| [Eighth deletion cutoff](../output/pdf/eighth.pdf) | Maximum size for the position-sum restriction at length $n\ge7$ | [Finite scans and invariant](../extensions/deletion/eighth/) |
+| [Spanning trees](../output/pdf/classification.pdf) | Proposed uniqueness for $m=n+5\ge15$ and a conditional reliability classification from 30 links | [Reduction and comparisons](../extensions/petersen/classification/) |
+| [Weighted seven-cycle walks](../output/pdf/three.pdf) | A bound for length three only. The capacity question remains open. | [Fourier bounds and enumeration](../extensions/seven/three/) |
+
+Build each follow-up PDF from the repository root with Tectonic, for example `tectonic -o output/pdf papers/cap81.tex`. The four source names are `cap81`, `eighth`, `classification` and `three`. Each uses [the shared preamble](followup.tex). Run `python3 -B verify.py --full` from the root to include the optional cube enumeration.
+
+## Earlier drafts
+
 The first three drafts describe the initial results at [revision 5db745a](https://github.com/danieldutu/conjectures/tree/5db745ae20c67a9e23ee90cf4aa7d94eb014655c). The follow-up investigations are tracked separately. Click the references in a PDF to open the corresponding publications or source code.
 
 | Draft | Closest prior work | What changes |

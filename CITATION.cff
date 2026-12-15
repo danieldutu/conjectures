@@ -3,7 +3,9 @@ message: "Cite the commit you used and the original papers behind the relevant q
 title: "Conjectures — A notebook in discrete mathematics"
 type: software
 authors:
-  - name: "danieldutu"
+  - family-names: "Dutu"
+    given-names: "Daniel"
+    orcid: "https://orcid.org/0009-0009-1348-3383"
     website: "https://github.com/danieldutu"
 repository-code: "https://github.com/danieldutu/conjectures"
 keywords:
