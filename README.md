@@ -11,8 +11,8 @@ These unrefereed drafts include code and finite certificates. AI systems propose
 | Paper | Scope | Reproduction |
 |---|---|---|
 | [Seven pinwheel tasks](output/pdf/cap81.pdf) · [DOI](https://doi.org/10.5281/zenodo.25228493) | Sharp uniform cap 81 and the sole exception family for each cap from 72 through 80 | [Schedules and exclusions](extensions/pinwheel/cap81/) |
-| [Eighth deletion cutoff](output/pdf/eighth.pdf) · [DOI](https://doi.org/10.5281/zenodo.25229260) | Maximum size for the position-sum restriction at length $n\ge7$ | [Finite scans and invariant](extensions/deletion/eighth/) |
-| [Spanning trees](output/pdf/classification.pdf) · [DOI](https://doi.org/10.5281/zenodo.25229417) | Proposed uniqueness for $m=n+5\ge15$ and a conditional reliability classification from 30 links | [Reduction and comparisons](extensions/petersen/classification/) |
+| [Eighth deletion cutoff](output/pdf/eighth.pdf) · [DOI](https://doi.org/10.5281/zenodo.25229260) | Maximum size for the position-sum restriction at length *n* ≥ 7 | [Finite scans and invariant](extensions/deletion/eighth/) |
+| [Spanning trees](output/pdf/classification.pdf) · [DOI](https://doi.org/10.5281/zenodo.25229417) | Proposed uniqueness for *m* = *n* + 5 ≥ 15 and a conditional reliability classification from 30 links | [Reduction and comparisons](extensions/petersen/classification/) |
 | [Weighted seven-cycle walks](output/pdf/three.pdf) · [DOI](https://doi.org/10.5281/zenodo.25229518) | A bound for length three only. The capacity question remains open. | [Fourier bounds and enumeration](extensions/seven/three/) |
 
 [Reuse terms](FOLLOWUP-LICENSE.md) for the four follow-ups are CC BY 4.0 for text and data and MIT for code.
@@ -39,9 +39,9 @@ One task runs per slot. The first three tasks must recur within 3, 4 and 5 slots
 
 ## 02 · Can one more word survive a deletion?
 
-Number the bits from the left, starting at one. Keep only the words whose ones occupy positions summing to at most $n+4$. A receiver who loses one bit should still know which word was sent.
+Number the bits from the left, starting at one. Keep only the words whose ones occupy positions summing to at most *n* + 4. A receiver who loses one bit should still know which word was sent.
 
-**Proposed maximum — $q(n+4)-3$** for every $n\ge4$, where $q$ counts partitions into distinct parts. We extend [Park’s argument at $n+3$](https://doi.org/10.5281/zenodo.24507371) by showing that an extra word would force two messages to share a deletion output.
+**Proposed maximum** — *q*(*n* + 4) − 3 for every *n* ≥ 4, where *q* counts partitions into distinct parts. We extend [Park’s argument at *n* + 3](https://doi.org/10.5281/zenodo.24507371) by showing that an extra word would force two messages to share a deletion output.
 
 ![The deletion outputs of 0000, 1100 and 1011 are disjoint](figures/deletion.svg)
 
@@ -51,13 +51,13 @@ Number the bits from the left, starting at one. Keep only the words whose ones o
 
 ## 03 · Can one network layout win at every failure count?
 
-Replace the 15 edges of a Petersen graph with paths. Each path gets $b$ links, and $r$ paths get one extra link. Can we choose those $r$ paths once and maximize the number of ways the network stays connected after exactly $k$ failures, for **every** $b$ and $k$?
+Replace the 15 edges of a Petersen graph with paths. Each path gets *b* links, and *r* paths get one extra link. Can we choose those *r* paths once and maximize the number of ways the network stays connected after exactly *k* failures, for **every** *b* and *k*?
 
-**Counterexample.** The conjecture fails for $r=5,6,7,9$. For 5 and 7 the conflict disappears at $b=2$. For 6 and 9 it persists at every base length.
+**Counterexample.** The conjecture fails for *r* = 5, 6, 7, or 9. For 5 and 7 the conflict disappears at *b* = 2. For 6 and 9 it persists at every base length.
 
 ![Two layouts with seven longer paths differ by one spanning tree](figures/placements.svg)
 
-*Figure 3.* With seven longer paths and $b=1$, the best layout for four failures loses by a single spanning tree at six failures.
+*Figure 3.* With seven longer paths and *b* = 1, the best layout for four failures loses by a single spanning tree at six failures.
 
 [Paper (PDF)](output/pdf/petersen.pdf) · [Read the classification](petersen/) · [Compare prior candidates](notes/petersen-prior.md) · [Check all labelled placements](checks/petersen.py) · [Beyond the Petersen core](extensions/petersen/)
 
