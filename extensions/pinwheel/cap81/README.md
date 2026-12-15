@@ -6,6 +6,8 @@
 
 Unrefereed computer-assisted proof. The data in [direct81.json](direct81.json), [extra78.json](extra78.json) and [words72.json](words72.json) are checked by [check.py](check.py). A separate [implementation](lower.py) verifies the rejection at 80.
 
+The [Lean 4 formalization](lean/README.md) proves the sharp cap and the full exception family for arbitrary job labels. Its finite checks use Lean’s `native_decide` and trust the compiler. See [the theorem statements](lean/Theorem.lean) and [reproduction instructions](lean/README.md#reproduce).
+
 The question comes from the pinwheel scheduling problem studied by
 [Gąsieniec, Smith and Wild](https://arxiv.org/pdf/2111.01784#page=3).
 The sharp six-task example credited to
