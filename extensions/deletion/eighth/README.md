@@ -1,5 +1,7 @@
 # The eighth cutoff for binary single-deletion codes
 
+[Lean 4 proof and replay instructions](lean/README.md) cover the construction and the matching upper bound for every n ≥ 7. The finite checks use Lean’s native compiler.
+
 **Proposed computer-assisted result, unrefereed.** Let $n\ge 7$ and
 $m=n+8$. We propose that the largest number of binary words of length
 $n$, with sum of occupied one-based positions at most $m$, whose

@@ -11,7 +11,7 @@ These unrefereed drafts include code and finite certificates. AI systems propose
 | Paper | Scope | Reproduction |
 |---|---|---|
 | [Seven pinwheel tasks](output/pdf/cap81.pdf) · [DOI](https://doi.org/10.5281/zenodo.25228493) | Sharp uniform cap 81 and the sole exception family for each cap from 72 through 80 | [Schedules and exclusions](extensions/pinwheel/cap81/) |
-| [Eighth deletion cutoff](output/pdf/eighth.pdf) · [DOI](https://doi.org/10.5281/zenodo.25229260) | Maximum size for the position-sum restriction at length *n* ≥ 7 | [Finite scans and invariant](extensions/deletion/eighth/) |
+| [Eighth deletion cutoff](output/pdf/eighth.pdf) · [DOI](https://doi.org/10.5281/zenodo.25229260) | Maximum size for the position-sum restriction at length *n* ≥ 7 | [Finite scans and invariant](extensions/deletion/eighth/) · [Lean proof](extensions/deletion/eighth/lean/) |
 | [Spanning trees](output/pdf/classification.pdf) · [DOI](https://doi.org/10.5281/zenodo.25229417) | Proposed uniqueness for *m* = *n* + 5 ≥ 15 and a conditional reliability classification from 30 links | [Reduction and comparisons](extensions/petersen/classification/) |
 | [Weighted seven-cycle walks](output/pdf/three.pdf) · [DOI](https://doi.org/10.5281/zenodo.25229518) | A bound for length three only. The capacity question remains open. | [Fourier bounds and enumeration](extensions/seven/three/) |
 
