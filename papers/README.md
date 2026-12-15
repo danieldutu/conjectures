@@ -6,10 +6,10 @@ These unrefereed drafts include code and finite certificates. AI systems propose
 
 | Paper | Scope | Reproduction |
 |---|---|---|
-| [Seven pinwheel tasks](../output/pdf/cap81.pdf) | Sharp uniform cap 81 and the sole exception family for each cap from 72 through 80 | [Schedules and exclusions](../extensions/pinwheel/cap81/) |
-| [Eighth deletion cutoff](../output/pdf/eighth.pdf) | Maximum size for the position-sum restriction at length $n\ge7$ | [Finite scans and invariant](../extensions/deletion/eighth/) |
-| [Spanning trees](../output/pdf/classification.pdf) | Proposed uniqueness for $m=n+5\ge15$ and a conditional reliability classification from 30 links | [Reduction and comparisons](../extensions/petersen/classification/) |
-| [Weighted seven-cycle walks](../output/pdf/three.pdf) | A bound for length three only. The capacity question remains open. | [Fourier bounds and enumeration](../extensions/seven/three/) |
+| [Seven pinwheel tasks](../output/pdf/cap81.pdf) · [DOI](https://doi.org/10.5281/zenodo.25228493) | Sharp uniform cap 81 and the sole exception family for each cap from 72 through 80 | [Schedules and exclusions](../extensions/pinwheel/cap81/) |
+| [Eighth deletion cutoff](../output/pdf/eighth.pdf) · [DOI](https://doi.org/10.5281/zenodo.25229260) | Maximum size for the position-sum restriction at length $n\ge7$ | [Finite scans and invariant](../extensions/deletion/eighth/) |
+| [Spanning trees](../output/pdf/classification.pdf) · [DOI](https://doi.org/10.5281/zenodo.25229417) | Proposed uniqueness for $m=n+5\ge15$ and a conditional reliability classification from 30 links | [Reduction and comparisons](../extensions/petersen/classification/) |
+| [Weighted seven-cycle walks](../output/pdf/three.pdf) · [DOI](https://doi.org/10.5281/zenodo.25229518) | A bound for length three only. The capacity question remains open. | [Fourier bounds and enumeration](../extensions/seven/three/) |
 
 Build each follow-up PDF from the repository root with Tectonic, for example `tectonic -o output/pdf papers/cap81.tex`. The four source names are `cap81`, `eighth`, `classification` and `three`. Each uses [the shared preamble](followup.tex). Run `python3 -B verify.py --full` from the root to include the optional cube enumeration.
 
