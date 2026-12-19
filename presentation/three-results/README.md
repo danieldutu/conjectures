@@ -8,6 +8,8 @@ These are unrefereed, AI-assisted research notes. AI systems contributed ideas, 
 
 ### Modulo four
 
+[Progression-free sets modulo four with exponential rate above three](https://doi.org/10.5281/zenodo.25424045) · DOI `10.5281/zenodo.25424045`
+
 **0:00** · Why does one extra point matter?
 
 The target is a set with no three distinct points in arithmetic progression modulo four. The 82 points on screen still contain progressions. The trick is to score them so a proper progression has a lower score in the middle, while a repeated endpoint gives a tie. Combining blocks cannot cancel a drop.
@@ -16,6 +18,8 @@ With *m* blocks, keeping a single total score removes every proper progression. 
 
 ### Phase retrieval
 
+[One missing site in sparse periodic phase retrieval](https://doi.org/10.5281/zenodo.25424061) · DOI `10.5281/zenodo.25424061`
+
 **0:06** · Can you recover a signal from its Fourier magnitudes?
 
 The four rows show four different signals. The white bars show what a detector measuring Fourier magnitudes sees for **all four**. Even the locations of the eight occupied sites are identical for A and B. No shift or reflection turns one into the other.
@@ -23,6 +27,8 @@ The four rows show four different signals. The white bars show what a detector m
 The script checks the cyclic autocorrelations exactly using integers. Their Fourier transforms give the squared magnitudes. See [Bendory and Edidin](https://doi.org/10.1137/20M132136X) for the recovery problem and [Mandereau et al.](https://doi.org/10.1080/17459737.2011.608820) for related work on homometry.
 
 ### Stable roommates
+
+[Counting pairs of stable roommate matchings in the symmetric marriage market](https://doi.org/10.5281/zenodo.25424071) · DOI `10.5281/zenodo.25424071`
 
 **0:12** · Where do the extra matches come from?
 

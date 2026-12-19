@@ -4,7 +4,7 @@
 
 # Mathematical research notes and preprints
 
-**[The sharp deadline cap for seven pinwheel tasks](https://arxiv.org/abs/2612.27613)** · [arXiv PDF](https://arxiv.org/pdf/2612.27613) · [Lean 4 proof](extensions/pinwheel/cap81/lean/) · [All four preprints](#follow-up-working-papers)
+**[The sharp deadline cap for seven pinwheel tasks](https://arxiv.org/abs/2612.27613)** · [arXiv PDF](https://arxiv.org/pdf/2612.27613) · [Lean 4 proof](extensions/pinwheel/cap81/lean/) · [Earlier preprints](#follow-up-working-papers)
 
 ## Three new research questions · 18 seconds
 
@@ -12,11 +12,13 @@
 
 [Watch in HD](https://raw.githubusercontent.com/danieldutu/conjectures/main/presentation/three-results/three-results.mp4) · [Read the examples and prior work](presentation/three-results/) · [Reproduce the checks](presentation/three-results/check.py)
 
-These AI-assisted results are preliminary and unrefereed. The links below open worked examples from the three manuscripts in preparation.
+These three unrefereed preprints disclose substantial AI assistance. Each Zenodo record includes the PDF, LaTeX source and Lean 4 verification files.
 
-- [Progression-free sets modulo four](presentation/three-results/README.md#modulo-four) — How does an 82-point block beat the growth rate of three?
-- [Sparse phase retrieval](presentation/three-results/README.md#phase-retrieval) — How can four different signals give identical Fourier magnitudes?
-- [Stable roommates](presentation/three-results/README.md#stable-roommates) — Why does one stable pairing become three matches in the doubled market?
+| Preprint | Zenodo DOI | Worked example |
+|---|---|---|
+| [Progression-free sets modulo four with exponential rate above three](https://zenodo.org/records/25424045) | [10.5281/zenodo.25424045](https://doi.org/10.5281/zenodo.25424045) | [Modulo four](presentation/three-results/README.md#modulo-four) |
+| [One missing site in sparse periodic phase retrieval](https://zenodo.org/records/25424061) | [10.5281/zenodo.25424061](https://doi.org/10.5281/zenodo.25424061) | [Phase retrieval](presentation/three-results/README.md#phase-retrieval) |
+| [Counting pairs of stable roommate matchings in the symmetric marriage market](https://zenodo.org/records/25424071) | [10.5281/zenodo.25424071](https://doi.org/10.5281/zenodo.25424071) | [Stable roommates](presentation/three-results/README.md#stable-roommates) |
 
 ## Follow-up working papers
 
