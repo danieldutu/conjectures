@@ -4,6 +4,14 @@
 
 # Four conjectures in discrete mathematics
 
+## Three new research questions · 18 seconds
+
+[![An animated introduction to progression-free sets, sparse signals and stable roommates](presentation/three-results/preview.gif)](presentation/three-results/)
+
+[Watch in HD](https://raw.githubusercontent.com/danieldutu/conjectures/main/presentation/three-results/three-results.mp4) · [Read the examples and prior work](presentation/three-results/) · [Reproduce the checks](presentation/three-results/check.py)
+
+These AI-assisted results are preliminary and unrefereed.
+
 ## Follow-up working papers · December 2026
 
 These unrefereed drafts include code and finite certificates. AI systems proposed arguments, drafted proofs and text, wrote code and assisted with verification. No external peer review or priority determination is claimed.
