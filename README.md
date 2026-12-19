@@ -2,7 +2,9 @@
 
 [Working papers](papers/) · [Initial questions](RESEARCH.md) · [60 follow-up investigations](plans/) · [Why these questions?](notes/significance.md) · [Prior work](notes/prior-art.md) · [How to review](CONTRIBUTING.md) · [Citation](CITATION.cff)
 
-# Four conjectures in discrete mathematics
+# Mathematical research notes and preprints
+
+**[The sharp deadline cap for seven pinwheel tasks](https://arxiv.org/abs/2612.27613)** · [arXiv PDF](https://arxiv.org/pdf/2612.27613) · [Lean 4 proof](extensions/pinwheel/cap81/lean/) · [All four preprints](#follow-up-working-papers)
 
 ## Three new research questions · 18 seconds
 
@@ -10,15 +12,19 @@
 
 [Watch in HD](https://raw.githubusercontent.com/danieldutu/conjectures/main/presentation/three-results/three-results.mp4) · [Read the examples and prior work](presentation/three-results/) · [Reproduce the checks](presentation/three-results/check.py)
 
-These AI-assisted results are preliminary and unrefereed.
+These AI-assisted results are preliminary and unrefereed. The links below open worked examples from the three manuscripts in preparation.
 
-## Follow-up working papers · December 2026
+- [Progression-free sets modulo four](presentation/three-results/README.md#modulo-four) — How does an 82-point block beat the growth rate of three?
+- [Sparse phase retrieval](presentation/three-results/README.md#phase-retrieval) — How can four different signals give identical Fourier magnitudes?
+- [Stable roommates](presentation/three-results/README.md#stable-roommates) — Why does one stable pairing become three matches in the doubled market?
+
+## Follow-up working papers
 
 These unrefereed drafts include code and finite certificates. AI systems proposed arguments, drafted proofs and text, wrote code and assisted with verification. No external peer review or priority determination is claimed.
 
 | Paper | Scope | Reproduction |
 |---|---|---|
-| [Seven pinwheel tasks](output/pdf/cap81.pdf) · [DOI](https://doi.org/10.5281/zenodo.25228493) | Sharp uniform cap 81 and the sole exception family for each cap from 72 through 80 | [Schedules and exclusions](extensions/pinwheel/cap81/) |
+| [Seven pinwheel tasks](output/pdf/cap81.pdf) · [arXiv:2612.27613](https://arxiv.org/abs/2612.27613) · [DOI](https://doi.org/10.5281/zenodo.25228493) | Sharp uniform cap 81 and the sole exception family for each cap from 72 through 80 | [Schedules and exclusions](extensions/pinwheel/cap81/) · [Lean proof](extensions/pinwheel/cap81/lean/) |
 | [Eighth deletion cutoff](output/pdf/eighth.pdf) · [DOI](https://doi.org/10.5281/zenodo.25229260) | Maximum size for the position-sum restriction at length *n* ≥ 7 | [Finite scans and invariant](extensions/deletion/eighth/) · [Lean proof](extensions/deletion/eighth/lean/) |
 | [Spanning trees](output/pdf/classification.pdf) · [DOI](https://doi.org/10.5281/zenodo.25229417) | Proposed uniqueness for *m* = *n* + 5 ≥ 15 and a conditional reliability classification from 30 links | [Reduction and comparisons](extensions/petersen/classification/) |
 | [Weighted seven-cycle walks](output/pdf/three.pdf) · [DOI](https://doi.org/10.5281/zenodo.25229518) | A bound for length three only. The capacity question remains open. | [Fourier bounds and enumeration](extensions/seven/three/) |
